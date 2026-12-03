@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/contratos`, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${BASE}/orcamentos`, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${BASE}/mei`, changeFrequency: 'weekly',  priority: 0.9 },
+    { url: `${BASE}/imposto-de-renda-2026`, changeFrequency: 'monthly', priority: 0.8 },
     // /recursos removida do sitemap na Fase 4A: diretório de links de afiliado,
     // agora `noindex, follow` (ver app/recursos/page.tsx). Continua acessível.
     { url: `${BASE}/blog`, changeFrequency: 'weekly',  priority: 0.8 },
