@@ -203,7 +203,7 @@ const comparacoes: Comparacao[] = [
         h2: 'MEI — quando usar nota fiscal',
         paragraphs: [
           'O MEI é pessoa jurídica e deve emitir NFS-e (Nota Fiscal de Serviços Eletrônica) para todos os clientes CNPJ. Para clientes pessoa física, pode usar recibo ou NFS-e. Nunca use RPA se você é MEI — o MEI não é autônomo pessoa física para fins fiscais.',
-          'A NFS-e do MEI é emitida gratuitamente pelo portal da prefeitura de cada município. Se a empresa contratante retiver ISS ou IR na fonte de um MEI, isso pode ser contestado, pois o MEI já recolhe esses tributos no DAS mensal.',
+          'A NFS-e do MEI é emitida gratuitamente pelo Emissor Nacional da NFS-e (nfse.gov.br), obrigatório para o MEI desde setembro de 2023. Se a empresa contratante retiver ISS ou IR na fonte de um MEI, isso pode ser contestado, pois o MEI já recolhe esses tributos no DAS mensal.',
         ],
       },
     ],

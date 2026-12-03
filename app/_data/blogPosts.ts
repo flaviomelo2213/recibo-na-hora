@@ -271,6 +271,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     description:
       'MEI deve emitir nota fiscal ou recibo? Descubra quando cada documento é correto, como emitir NFS-e como MEI e quando o recibo simples pode ser usado.',
     datePublished: '2026-01-25',
+    dateModified: '2026-12-03',
     category: 'MEI',
     readTime: '6 min',
     keywords: ['mei nota fiscal ou recibo', 'mei quando emitir nota fiscal', 'mei recibo', 'nfse mei', 'mei obrigacoes'],
@@ -295,7 +296,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
             'Ao prestar serviços para qualquer empresa (CNPJ)',
             'Quando o contratante exigir para pagamento',
             'Em contratos com órgãos públicos',
-            'Quando o valor supera R$ 120.000/ano (limite MEI)',
+            'Quando o cliente pessoa física pedir a nota (direito do consumidor)',
           ]},
           { type: 'callout', variant: 'warning', title: 'Cuidado com a retenção', content: 'Em determinadas atividades, a empresa que contrata um MEI precisa recolher contribuição previdenciária sobre o valor pago. A obrigação é da empresa, não sua, e a alíquota e as hipóteses dependem da atividade contratada e das regras vigentes — confirme com a contabilidade da contratante.' },
         ],
@@ -304,21 +305,21 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         h2: 'Como emitir NFS-e como MEI',
         content: [
           { type: 'ol', items: [
-            'Acesse o portal da sua prefeitura (cada cidade tem seu sistema)',
-            'Faça login com CNPJ e senha cadastrada',
+            'Acesse o Emissor Nacional da NFS-e (nfse.gov.br/EmissorNacional) ou o app NFS-e Mobile: desde 1º de setembro de 2023 o MEI emite a nota de serviço só pelo sistema nacional',
+            'Entre com a conta gov.br (nível prata ou ouro) ou com o usuário e senha cadastrados no emissor',
             'Clique em "Emitir NFS-e" ou equivalente',
             'Preencha os dados do tomador (empresa contratante)',
             'Descreva o serviço prestado',
             'Informe o valor bruto',
             'Emita a nota — o ISS é calculado automaticamente',
           ]},
-          { type: 'callout', variant: 'info', title: 'Alternativa gratuita', content: 'Muitos municípios já disponibilizam emissão de NFS-e via app ou portal gov.br. Consulte o site da prefeitura da sua cidade.' },
+          { type: 'callout', variant: 'info', title: 'Emissão gratuita', content: 'O Emissor Nacional da NFS-e é gratuito e vale em todo o país (Resolução CGSN nº 169/2022). O portal da prefeitura não é mais o canal de emissão do MEI.' },
         ],
       },
       {
         h2: 'Quando o recibo é suficiente para MEI',
         content: [
-          { type: 'text', content: 'Para serviços prestados a pessoas físicas, o MEI pode usar recibo simples. Não há obrigação de emitir nota fiscal nesse caso. O recibo serve como comprovante de pagamento.' },
+          { type: 'text', content: 'Em 2026, para vendas e serviços a pessoas físicas, o MEI é dispensado de emitir nota fiscal, salvo se o cliente pedir. O recibo simples serve como comprovante de pagamento.' },
           { type: 'list', items: [
             'Aulas particulares para alunos pessoa física',
             'Serviços domésticos ou de pequenos reparos para moradores',
@@ -326,14 +327,21 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
           ]},
         ],
       },
+      {
+        h2: 'O que muda em 2027',
+        content: [
+          { type: 'text', content: 'A partir de 1º de janeiro de 2027, nas vendas e serviços para consumidor final pessoa física sem CNPJ, o MEI pode usar a própria DASN-Simei como documento fiscal eletrônico (Resolução CGSN nº 195/2026) ou emitir um documento fiscal mensal consolidado (Resolução CGSN nº 196/2026). Para clientes com CNPJ, a nota fiscal continua obrigatória. O limite de faturamento sobe para R$ 110 mil em 2027 (Lei Complementar nº 238/2026).' },
+          { type: 'callout', variant: 'info', title: 'Guia completo', content: 'Os detalhes estão na página Reforma Tributária para MEI, no menu Reforma Tributária do site.' },
+        ],
+      },
     ],
     faqs: [
       { q: 'MEI pode emitir recibo simples para empresa?', a: 'Não é recomendado e pode gerar problemas. Para empresas, emita sempre a NFS-e. O recibo simples não substitui nota fiscal na relação MEI-empresa.' },
       { q: 'Existe limite de notas fiscais para MEI?', a: 'Não há limite de quantidade de notas. O limite do MEI é de receita bruta: R$ 81 mil por ano em 2026, R$ 110 mil em 2027 e R$ 140 mil a partir de 2028 (Lei Complementar nº 238/2026), para qualquer atividade permitida.' },
       { q: 'MEI que fez serviço mas não emitiu nota, e agora?', a: 'Emita a nota mesmo que atrasada. A data de emissão pode diferir da data do serviço — inclua a descrição com a data real do serviço prestado. Evite deixar sem nota por risco de multa.' },
-      { q: 'MEI é obrigado a emitir nota fiscal para pessoa física?', a: 'Não é obrigado, mas pode emitir. Para pessoa física, o recibo simples ou a NFS-e são igualmente válidos. A escolha fica a critério do MEI e do cliente.' },
-      { q: 'Como MEI emite nota fiscal de serviços?', a: 'Pelo portal eletrônico da prefeitura do seu município (cada cidade tem seu próprio sistema). Acesse com seu CNPJ MEI e emita a NFS-e gratuitamente.' },
-      { q: 'MEI de comércio usa recibo?', a: 'MEI que vende produtos deve emitir NF-e (nota fiscal eletrônica de produto), não recibo. Para serviços, segue a regra acima.' },
+      { q: 'MEI é obrigado a emitir nota fiscal para pessoa física?', a: 'Em 2026, não, salvo se o cliente pedir. A partir de 2027, nessas vendas o MEI pode usar a DASN-Simei como documento fiscal ou emitir um documento mensal consolidado (Resoluções CGSN nº 195 e 196/2026).' },
+      { q: 'Como MEI emite nota fiscal de serviços?', a: 'Pelo Emissor Nacional da NFS-e (site nfse.gov.br ou app NFS-e Mobile), obrigatório para o MEI desde 1º de setembro de 2023. É gratuito e vale em todo o país.' },
+      { q: 'MEI de comércio usa recibo?', a: 'Na venda para pessoa física, o MEI é dispensado de emitir nota, salvo se o cliente pedir, e pode dar recibo. Na venda de produtos para empresa (CNPJ), deve emitir NF-e.' },
       { q: 'Recibo de MEI para empresa tem problema?', a: 'Pode ter para a empresa: sem nota fiscal, a empresa não consegue deduzir a despesa na contabilidade. Para o MEI, o problema é menor — mas é melhor oferecer nota fiscal para não perder clientes corporativos.' },
       { q: 'MEI que presta serviço para outro MEI usa recibo?', a: 'Pode usar recibo, pois ambos são formalmente PJ mas MEI é simplificado. Mas se o cliente MEI precisar da nota para seus registros contábeis, emita NFS-e.' },
     ],
