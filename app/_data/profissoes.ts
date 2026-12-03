@@ -275,7 +275,7 @@ const profissoes: Profissao[] = [
     campos: ['Nome, CPF e especialidade do designer', 'Nome e CPF/CNPJ do cliente', 'Descrição: projeto, entregáveis (arquivos, formatos)', 'Valor recebido', 'Data do recebimento', 'Assinatura'],
     faqs: [
       { q: 'Designer precisa ceder os direitos autorais no recibo?', a: 'O recibo comprova o pagamento, não a cessão de direitos. A cessão de direitos deve ser tratada no contrato separadamente, especificando quais usos o cliente pode fazer.' },
-      { q: 'Designer freelancer: MEI ou PJ?', a: 'Design gráfico está na lista MEI. Designer com faturamento até R$ 81.000/ano pode ser MEI. Acima disso, abre Simples Nacional ou Lucro Presumido.' },
+      { q: 'Designer freelancer: MEI ou PJ?', a: 'Design gráfico está na lista MEI. Designer com faturamento até R$ 81 mil por ano em 2026 (R$ 110 mil em 2027, pela Lei Complementar nº 238/2026) pode ser MEI. Acima disso, abre Simples Nacional ou Lucro Presumido.' },
       { q: 'O que fazer se o cliente usar o material sem pagar?', a: 'Documente tudo: briefing, rascunhos, entregas por e-mail e o recibo/contrato. Ações por direito autoral ou cobrança de honorários podem ser movidas no JEC.' },
     ],
     related: ['programador', 'freelancer', 'fotografo'],

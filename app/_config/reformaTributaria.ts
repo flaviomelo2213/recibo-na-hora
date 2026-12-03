@@ -111,7 +111,7 @@ export const PAGINAS_RT = [
   { href: '/reforma-tributaria/cronograma', titulo: 'Cronograma 2026 a 2033', resumo: 'O que muda em cada ano, do teste de 2026 ao fim do ICMS e do ISS.' },
   { href: '/reforma-tributaria/cbs', titulo: 'O que é CBS e qual a alíquota em 2027', resumo: 'A contribuição federal que substitui PIS e Cofins, e os 11,3% em análise no Senado.' },
   { href: '/reforma-tributaria/simples-nacional', titulo: 'Reforma Tributária no Simples Nacional', resumo: 'Simples puro ou híbrido: como fica o DAS e quando vale pagar CBS e IBS por fora.' },
-  { href: '/reforma-tributaria/mei', titulo: 'Reforma Tributária para MEI', resumo: 'O DAS ganha R$ 1,00 de CBS e IBS em 2027, nota fiscal em todas as vendas e o nanoempreendedor.' },
+  { href: '/reforma-tributaria/mei', titulo: 'Reforma Tributária para MEI', resumo: 'Novo limite de R$ 110 mil em 2027, quando a DASN-Simei substitui a nota para pessoa física, o DAS e o nanoempreendedor.' },
   { href: '/reforma-tributaria/aluguel', titulo: 'Reforma Tributária no aluguel', resumo: 'Quem paga IBS e CBS sobre aluguel, a redução de 70% e o redutor de R$ 600.' },
   { href: '/reforma-tributaria/ibs', titulo: 'O que é IBS', resumo: 'O imposto de estados e municípios que substitui ICMS e ISS até 2033, cobrado no destino.' },
   { href: '/reforma-tributaria/imposto-seletivo', titulo: 'Imposto Seletivo 2027', resumo: 'Quais produtos pagam o "imposto do pecado" a partir de fevereiro de 2027 e com quais alíquotas.' },

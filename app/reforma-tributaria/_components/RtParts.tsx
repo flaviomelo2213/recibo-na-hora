@@ -4,7 +4,7 @@ import { FONTES_OFICIAIS, PAGINAS_RT, RT_ATUALIZADO_EM } from '@/_config/reforma
 
 export interface Faq { q: string; a: string }
 
-export function RtHero({ titulo, intro, crumb, semCta = false }: { titulo: string; intro: string; crumb: string; semCta?: boolean }) {
+export function RtHero({ titulo, intro, crumb, semCta = false, atualizadoEm = RT_ATUALIZADO_EM }: { titulo: string; intro: string; crumb: string; semCta?: boolean; atualizadoEm?: string }) {
   const items = [
     { label: 'Início', href: '/' },
     ...(crumb === 'Reforma Tributária' ? [{ label: 'Reforma Tributária' }] : [{ label: 'Reforma Tributária', href: '/reforma-tributaria' }, { label: crumb }]),
@@ -12,7 +12,7 @@ export function RtHero({ titulo, intro, crumb, semCta = false }: { titulo: strin
   return (
     <header className="article-hero mb-8">
       <Breadcrumb className="mb-6" items={items} />
-      <p className="text-xs font-medium text-stone-500 mb-3">Atualizado em {RT_ATUALIZADO_EM}</p>
+      <p className="text-xs font-medium text-stone-500 mb-3">Atualizado em {atualizadoEm}</p>
       <h1 className="text-3xl sm:text-4xl font-bold text-stone-900">{titulo}</h1>
       <p className="mt-4 text-lg leading-relaxed text-stone-600">{intro}</p>
       {!semCta && (

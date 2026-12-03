@@ -329,7 +329,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     ],
     faqs: [
       { q: 'MEI pode emitir recibo simples para empresa?', a: 'Não é recomendado e pode gerar problemas. Para empresas, emita sempre a NFS-e. O recibo simples não substitui nota fiscal na relação MEI-empresa.' },
-      { q: 'Existe limite de notas fiscais para MEI?', a: 'Não há limite de quantidade de notas. O limite do MEI é de receita: R$ 81.000/ano (serviços) ou R$ 144.000/ano para comércio + serviços a partir de 2024.' },
+      { q: 'Existe limite de notas fiscais para MEI?', a: 'Não há limite de quantidade de notas. O limite do MEI é de receita bruta: R$ 81 mil por ano em 2026, R$ 110 mil em 2027 e R$ 140 mil a partir de 2028 (Lei Complementar nº 238/2026), para qualquer atividade permitida.' },
       { q: 'MEI que fez serviço mas não emitiu nota, e agora?', a: 'Emita a nota mesmo que atrasada. A data de emissão pode diferir da data do serviço — inclua a descrição com a data real do serviço prestado. Evite deixar sem nota por risco de multa.' },
       { q: 'MEI é obrigado a emitir nota fiscal para pessoa física?', a: 'Não é obrigado, mas pode emitir. Para pessoa física, o recibo simples ou a NFS-e são igualmente válidos. A escolha fica a critério do MEI e do cliente.' },
       { q: 'Como MEI emite nota fiscal de serviços?', a: 'Pelo portal eletrônico da prefeitura do seu município (cada cidade tem seu próprio sistema). Acesse com seu CNPJ MEI e emita a NFS-e gratuitamente.' },
