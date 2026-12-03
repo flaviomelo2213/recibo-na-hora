@@ -65,7 +65,8 @@ export default function Page() {
               A partir de <strong>1º de janeiro de 2027</strong>, a pessoa física que for contribuinte do IBS e da CBS precisa
               de inscrição no CNPJ para emitir os documentos fiscais. A Receita Federal liberou o pedido em{' '}
               <strong>30 de novembro de 2026</strong>, numa categoria própria para quem opera com imóveis. Esse cadastro ficou
-              conhecido como &quot;CNPJ técnico&quot;.
+              conhecido como &quot;CNPJ técnico&quot; (veja também o{' '}
+              <Link href="/reforma-tributaria/cnpj-tecnico" className="text-amber-700 underline">CNPJ técnico para autônomos</Link>).
             </p>
             <ul className="mt-3 list-disc pl-5 space-y-1.5">
               <li><strong>Quem precisa:</strong> só quem cumpre as duas condições acima (mais de 3 imóveis e mais de R$ 240 mil por ano). Quem tem poucos imóveis alugados não precisa.</li>

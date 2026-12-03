@@ -106,6 +106,7 @@ export default function Page() {
             <ul className="list-disc pl-5 space-y-1.5">
               <li><strong>Recebe de pessoa física:</strong> o imposto é pago todo mês pelo carnê-leão, já com a redução. Guarde os <Link href="/ferramentas/recibo-simples" className="text-amber-700 underline">recibos</Link> de cada pagamento.</li>
               <li><strong>Recebe de empresa sem ter CNPJ:</strong> a empresa retém o IR no <Link href="/ferramentas/recibo-rpa" className="text-amber-700 underline">RPA</Link>, também aplicando a redução sobre o valor do mês.</li>
+              <li><strong>CNPJ técnico em 2027:</strong> parte dos autônomos precisará do <Link href="/reforma-tributaria/cnpj-tecnico" className="text-amber-700 underline">CNPJ da pessoa física</Link>, que não muda o Imposto de Renda.</li>
               <li><strong>Várias fontes no mesmo mês:</strong> cada uma calcula sozinha. Se a soma passar dos limites, a diferença aparece na declaração anual.</li>
             </ul>
           </section>

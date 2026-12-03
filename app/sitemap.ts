@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/reforma-tributaria/simples-nacional`, changeFrequency: 'weekly',  priority: 0.8 },
     { url: `${BASE}/reforma-tributaria/mei`, changeFrequency: 'weekly',  priority: 0.8 },
     { url: `${BASE}/reforma-tributaria/aluguel`, changeFrequency: 'weekly',  priority: 0.8 },
+    { url: `${BASE}/reforma-tributaria/cnpj-tecnico`, changeFrequency: 'weekly',  priority: 0.8 },
     { url: `${BASE}/reforma-tributaria/ibs`, changeFrequency: 'weekly',  priority: 0.8 },
     { url: `${BASE}/reforma-tributaria/imposto-seletivo`, changeFrequency: 'weekly',  priority: 0.8 },
     { url: `${BASE}/reforma-tributaria/split-payment`, changeFrequency: 'weekly',  priority: 0.8 },
