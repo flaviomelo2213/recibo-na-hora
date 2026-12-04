@@ -10,14 +10,15 @@ const GUIA_RFB =
   'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica';
 
 export const metadata: Metadata = {
-  title: { absolute: 'CNPJ técnico para autônomos em 2027: quem precisa e como fazer' },
+  title: { absolute: 'Pessoa física vai precisar de CNPJ em 2027? O que é o CNPJ técnico e quem precisa' },
   description:
-    'O que é o CNPJ técnico (CNPJ da pessoa física), quais autônomos precisam a partir de 1º de janeiro de 2027, quem fica dispensado e o passo a passo gratuito na Receita.',
+    'Não, nem toda pessoa física vai precisar de CNPJ. Veja o que é o CNPJ técnico (PFAE), quais autônomos precisam a partir de 1º de janeiro de 2027, quem fica dispensado e o passo a passo gratuito na Receita.',
   alternates: { canonical: URL },
   openGraph: { title: 'CNPJ técnico para autônomos em 2027', url: URL, type: 'article' },
 };
 
 const faq = [
+  { q: 'Toda pessoa física vai precisar de CNPJ em 2027?', a: 'Não. A obrigação vale só para a pessoa física que é contribuinte do IBS e da CBS, isto é, quem vende ou presta serviço como atividade econômica, de modo habitual ou profissional (art. 21 da LC 214/2025). Quem só tem salário, aposentadoria ou faz uma venda eventual não precisa. O nanoempreendedor está dispensado até 31/12/2028.' },
   { q: 'O CNPJ técnico abre uma empresa?', a: 'Não. Segundo a Receita Federal, a inscrição tem finalidade cadastral, não substitui o CPF e não transforma a pessoa física em pessoa jurídica. Você continua autônomo.' },
   { q: 'Todo autônomo precisa fazer o CNPJ técnico?', a: 'Não. Ele é exigido da pessoa física que é contribuinte do IBS e da CBS. O nanoempreendedor, que fatura menos da metade do limite do MEI (menos de R$ 55 mil em 2027) e não é MEI, está dispensado até 31/12/2028, salvo se optar pelo regime regular.' },
   { q: 'Quanto custa?', a: 'Nada. A Receita Federal informa que a inscrição é gratuita.' },
@@ -34,7 +35,7 @@ export default function Page() {
           crumb="CNPJ técnico"
           titulo="CNPJ técnico para autônomos em 2027: quem precisa e como fazer"
           intro="A Receita Federal abriu em 30 de novembro de 2026 o cadastro do CNPJ da pessoa física, apelidado de CNPJ técnico. Ele será obrigatório a partir de 1º de janeiro de 2027 para parte dos autônomos. Veja se é o seu caso."
-          atualizadoEm="03/12/2026"
+          atualizadoEm="04/12/2026"
           semCta
         />
 
@@ -58,7 +59,11 @@ export default function Page() {
             <p>
               A obrigação vale para a pessoa física que é <strong>contribuinte do IBS e da CBS</strong>. Em geral, é quem
               presta serviços ou vende de forma habitual, profissional ou em volume de atividade econômica, sem ser MEI e
-              acima do limite do nanoempreendedor. Na primeira versão do cadastro, a Receita abriu estas categorias:
+              acima do limite do nanoempreendedor. A base está no art. 21 da{' '}
+              <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener noreferrer" className="text-amber-700 underline">LC 214/2025</a>,
+              que define como contribuinte quem atua &ldquo;de modo habitual&rdquo; ou &ldquo;de forma profissional, ainda que a
+              profissão não seja regulamentada&rdquo;. O § 1º diz que esse contribuinte &ldquo;é obrigado a se inscrever nos
+              cadastros relativos ao IBS e à CBS&rdquo;. Na primeira versão do cadastro, a Receita abriu estas categorias:
             </p>
             <ul className="mt-3 list-disc pl-5 space-y-1.5">
               <li>profissional autônomo ou liberal (médicos, advogados, consultores, prestadores em geral);</li>
