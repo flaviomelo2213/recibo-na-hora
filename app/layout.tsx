@@ -59,29 +59,6 @@ const softwareAppJsonLd = {
   },
 };
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "O recibo gerado no ReciboNaHora tem validade jurídica?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sim. Quando preenchido corretamente com identificação das partes, valor por extenso, descrição do pagamento, data e assinatura do recebedor, o recibo serve como prova de quitação nos termos do Código Civil.",
-      },
-    },
-    {
-      "@type": "Question",
-      "name": "Preciso fazer cadastro ou pagar para gerar recibos em PDF?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Não. Todas as ferramentas do ReciboNaHora são gratuitas, funcionam direto no navegador e permitem imprimir ou salvar em PDF sem cadastro.",
-      },
-    },
-  ],
-};
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.recibonahora.com.br"),
   title: "Gerador de Recibos e Documentos Online Grátis | ReciboNaHora",
@@ -176,10 +153,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
         <link
