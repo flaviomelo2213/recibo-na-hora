@@ -47,3 +47,9 @@
     @apply tracking-tight leading-[1.15];
   }
 }
+
+/* Reserva o espaço dos ícones do Font Awesome enquanto a folha carrega (evita salto de layout). */
+:where(.fa-solid, .fa-regular, .fa-brands, .fas, .far, .fab) {
+  display: inline-block;
+  min-width: 1em;
+}

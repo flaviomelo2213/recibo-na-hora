@@ -9,6 +9,8 @@ import AiDrawer from "./components/ai/AiDrawer";
 import Header from "./components/Header";
 import CnisCourseBanner from "./components/CnisCourseBanner";
 
+const FONT_AWESOME_CSS = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css";
+
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
@@ -154,11 +156,18 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
         />
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-        <link
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          rel="stylesheet"
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
+        <link rel="preload" href={FONT_AWESOME_CSS} as="style" />
+        {/* Font Awesome sem bloquear a primeira pintura: a folha é inserida pelo script,
+            então o navegador desenha a página sem esperar o CDN. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONT_AWESOME_CSS)};document.head.appendChild(l);})();`,
+          }}
         />
+        <noscript>
+          <link rel="stylesheet" href={FONT_AWESOME_CSS} />
+        </noscript>
 
       </head>
 
