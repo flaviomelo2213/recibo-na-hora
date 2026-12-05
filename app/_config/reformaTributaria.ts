@@ -116,6 +116,9 @@ export const PAGINAS_RT = [
   { href: '/reforma-tributaria/cnpj-tecnico', titulo: 'CNPJ técnico para autônomos', resumo: 'Quem precisa do CNPJ da pessoa física a partir de 2027, quem está dispensado e como pedir.' },
   { href: '/reforma-tributaria/ibs', titulo: 'O que é IBS', resumo: 'O imposto de estados e municípios que substitui ICMS e ISS até 2033, cobrado no destino.' },
   { href: '/reforma-tributaria/imposto-seletivo', titulo: 'Imposto Seletivo 2027', resumo: 'Quais produtos pagam o "imposto do pecado" a partir de fevereiro de 2027 e com quais alíquotas.' },
+  { href: '/reforma-tributaria/creditos-ibs-cbs', titulo: 'Créditos de IBS e CBS', resumo: 'Quando a empresa desconta o imposto das compras, a ordem de compensação e os prazos de ressarcimento.' },
+  { href: '/reforma-tributaria/mei/perdao-de-dividas', titulo: 'Perdão de dívidas do MEI', resumo: 'Quem tem direito ao perdão da LC 238/2026, o que fica de fora e o que fazer para não perder o benefício.' },
+  { href: '/reforma-tributaria/legislacao', titulo: 'Leis da Reforma Tributária', resumo: 'EC 132, LC 214, LC 227, LC 238 e o que ainda está em andamento, com link para o texto oficial.' },
   { href: '/reforma-tributaria/split-payment', titulo: 'Split payment', resumo: 'O imposto separado na hora do pagamento: quando começa e o que muda para quem vende.' },
 ];
 

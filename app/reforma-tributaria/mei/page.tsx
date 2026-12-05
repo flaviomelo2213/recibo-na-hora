@@ -6,7 +6,7 @@ import { RT_BASE } from '@/_config/reformaTributaria';
 import { RtHero, RtFaq, RtRodape } from '../_components/RtParts';
 
 const URL = `${RT_BASE}/mei`;
-const ATUALIZADO_EM = '03/12/2026';
+const ATUALIZADO_EM = '04/12/2026';
 
 export const metadata: Metadata = {
   title: { absolute: 'MEI 2027: limite de R$ 110 mil, nota fiscal e DAS na reforma' },
@@ -55,7 +55,7 @@ const faq = [
   },
   {
     q: 'A LC 238/2026 perdoa dívidas do MEI?',
-    a: 'Sim. A lei concede remissão de débitos do MEI com a União relativos ao DAS, constituídos até 13 de outubro de 2026, incluindo juros e multas, com condições: manter os pagamentos em dia nos meses seguintes e desistir de ações judiciais sobre essas dívidas. Valores já pagos não são devolvidos.',
+    a: 'Sim. A lei concede remissão de débitos do MEI com a União relativos ao DAS, constituídos até 13 de outubro de 2026, incluindo juros e multas, com condições: manter o DAS em dia nos 6 meses seguintes e pedir a baixa, desistindo de ações judiciais sobre essas dívidas, se houver. Valores já pagos não são devolvidos. Veja o passo a passo em /reforma-tributaria/mei/perdao-de-dividas.',
   },
   {
     q: 'O MEI vai pagar mais imposto com a reforma?',
@@ -118,8 +118,14 @@ export default function Page() {
             <p>
               A mesma lei concede <strong>remissão</strong> (perdão) dos débitos do MEI com a União relativos ao DAS constituídos
               até <strong>13 de outubro de 2026</strong>, com juros, multas e encargos, inclusive os inscritos em dívida ativa ou
-              parcelados. Para manter o benefício, o MEI precisa ficar em dia com as contribuições dos meses seguintes e desistir
-              de ações judiciais sobre essas dívidas. O que já foi pago não é devolvido.
+              parcelados. Para manter o benefício, o MEI precisa ficar em dia com o DAS nos 6 meses seguintes e pedir a baixa
+              (com desistência de ações judiciais, se houver). O que já foi pago não é devolvido.
+            </p>
+            <p className="mt-3">
+              Veja o passo a passo completo em{' '}
+              <Link href="/reforma-tributaria/mei/perdao-de-dividas" className="text-amber-700 underline">
+                Perdão de dívidas do MEI: quem tem direito e o que fazer
+              </Link>.
             </p>
           </section>
 
