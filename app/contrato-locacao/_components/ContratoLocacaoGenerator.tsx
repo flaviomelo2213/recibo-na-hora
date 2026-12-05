@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { yieldToMain } from '../../lib/yield-to-main';
 import { ApoioPosDownload } from '@/components/apoio/ApoioPix';
+import AssinaturaPosDownload from '@/components/parceiros/AssinaturaPosDownload';
 import { avisarDocumentoPronto } from '@/lib/documento-pronto';
 import {
   assinaturas,
@@ -397,6 +398,7 @@ export default function ContratoLocacaoGenerator() {
           firmas em cartório.
         </p>
         <ApoioPosDownload />
+        <AssinaturaPosDownload />
       </div>
 
       <div className="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-slate-200 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">

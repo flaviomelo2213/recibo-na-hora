@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ApoioPosDownload } from './apoio/ApoioPix';
+import { PARCEIRO_ASSINATURA } from '../_config/parceiros';
 
 interface DecisionScreenProps {
   onDownloadPdf: () => void;
@@ -47,12 +48,15 @@ export default function DecisionScreen({ onDownloadPdf, digitalSignUrl }: Decisi
             <li>Processo finalizado em minutos pelo celular.</li>
           </ul>
           
-          <a href={digitalSignUrl} target="_blank" rel="noopener noreferrer" className="no-underline">
-              <button className="w-full font-bold py-3 px-6 rounded-lg bg-amber-500 text-stone-900 hover:bg-amber-600 transition-colors shadow-md hover:shadow-lg">
-                Assinar Digitalmente
-              </button>
+          <a
+            href={digitalSignUrl}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            className="block w-full text-center font-bold py-3 px-6 rounded-lg bg-amber-500 text-stone-900 hover:bg-amber-600 transition-colors shadow-md hover:shadow-lg no-underline"
+          >
+            Assinar com a {PARCEIRO_ASSINATURA.nome}
           </a>
-          <p className="text-center text-xs text-stone-500 mt-3">Você será redirecionado para uma plataforma parceira.</p>
+          <p className="text-center text-xs text-stone-500 mt-3">{PARCEIRO_ASSINATURA.beneficio}. {PARCEIRO_ASSINATURA.aviso}</p>
         </div>
 
       </div>

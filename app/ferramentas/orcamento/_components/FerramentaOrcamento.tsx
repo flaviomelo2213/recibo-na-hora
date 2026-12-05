@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { jsPDF } from "jspdf";
 import DecisionScreen from "../../../components/DecisionScreen";
+import { PARCEIRO_ASSINATURA } from "@/_config/parceiros";
 import { avisarDocumentoPronto } from "@/lib/documento-pronto";
 import { yieldToMain } from "../../../lib/yield-to-main";
 
@@ -131,7 +132,7 @@ export default function FerramentaOrcamento() {
     return (
       <DecisionScreen 
         onDownloadPdf={handleDownloadPdf} 
-        digitalSignUrl="https://indiquei.app/AOYZABK"
+        digitalSignUrl={PARCEIRO_ASSINATURA.href}
       />
     )
   }

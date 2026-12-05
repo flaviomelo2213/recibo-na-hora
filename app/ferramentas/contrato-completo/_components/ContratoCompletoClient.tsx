@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { yieldToMain } from '../../../lib/yield-to-main';
 import { ApoioPosDownload } from '@/components/apoio/ApoioPix';
+import AssinaturaPosDownload from '@/components/parceiros/AssinaturaPosDownload';
 import { avisarDocumentoPronto } from '@/lib/documento-pronto';
 
 export default function ContratoCompletoClient() {
@@ -282,6 +283,7 @@ export default function ContratoCompletoClient() {
                 </button>
               </div>
               <ApoioPosDownload />
+              <AssinaturaPosDownload />
             </div>
           )}
 
