@@ -69,6 +69,14 @@ const nextConfig = {
   // mantidos (nada apagado), apenas deixaram de ser alcançados.
   async redirects() {
     return [
+      // Domínio de divulgação: qualquer endereço em reformatributariacalculo.com.br
+      // vai direto para a calculadora da Reforma Tributária.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(www\\.)?reformatributariacalculo\\.com\\.br' }],
+        destination: 'https://www.recibonahora.com.br/reforma-tributaria/calculadora',
+        permanent: true,
+      },
       {
         source: '/gerar/venda_veiculo',
         destination: '/gerar/venda-veiculo',
