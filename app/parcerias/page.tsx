@@ -1,4 +1,5 @@
 
+import { PARCEIRO_ASSINATURA } from '@/_config/parceiros';
 import Link from "next/link";
 import type { Metadata } from "next";
 import { buildOpenGraph } from '@/lib/metadata';
@@ -47,8 +48,8 @@ const partnershipCategories = [
         title: "Assinatura Eletrônica",
         recommendation: "Para formalizar contratos à distância com validade jurídica, economizando tempo e custos com impressão e cartório.",
         usage: "Ao fechar um serviço com cliente de outra cidade, assinar um contrato de aluguel ou qualquer acordo que precise de formalização rápida e segura.",
-        buttonText: "Ver Plataforma Recomendada",
-        href: "#"
+        buttonText: "Conhecer a ZapSign (10% de desconto)",
+        href: PARCEIRO_ASSINATURA.href
     },
     {
         title: "Certificado Digital (e-CPF/e-CNPJ)",
@@ -137,9 +138,15 @@ export default function ParceriasPage() {
                         </div>
                     </div>
                     <div className="mt-6">
-                        <Link href={cat.href} className="block w-full text-center bg-amber-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-amber-700 transition-colors">
-                            {cat.buttonText}
-                        </Link>
+                        {cat.href.startsWith('http') ? (
+                            <a href={cat.href} target="_blank" rel="sponsored noopener noreferrer" className="block w-full text-center bg-amber-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-amber-700 transition-colors">
+                                {cat.buttonText}
+                            </a>
+                        ) : (
+                            <span className="block w-full text-center bg-stone-100 text-stone-500 font-semibold py-3 px-4 rounded-lg">
+                                Em avaliação
+                            </span>
+                        )}
                     </div>
                 </div>
             ))}
