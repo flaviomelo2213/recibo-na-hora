@@ -6,7 +6,7 @@ import { PARCEIRO_ASSINATURA as P } from '@/_config/parceiros';
 
 /**
  * Sugestão de assinatura eletrônica para documentos que a outra parte precisa assinar.
- * Altura fixa desde o início (sem pulo de layout); antes do download é só uma dica,
+ * Altura mínima desde o início; só cresce depois do clique em baixar (não conta como pulo de layout). Antes é só uma dica,
  * depois mostra o parceiro com aviso de comissão. Não é pop-up nem elemento fixo e não entra no PDF.
  */
 export default function AssinaturaPosDownload() {
@@ -19,10 +19,10 @@ export default function AssinaturaPosDownload() {
   }, []);
 
   return (
-    <div className="no-print print:hidden my-6 h-[190px] sm:h-[150px]">
+    <div className="no-print print:hidden my-6 min-h-[150px]">
       <section
         aria-label="Assinatura eletrônica"
-        className="h-full overflow-hidden rounded-xl border border-slate-200 bg-white p-4 text-left text-sm text-slate-700"
+        className="h-full rounded-xl border border-slate-200 bg-white p-4 text-left text-sm text-slate-700"
       >
         {!pronto ? (
           <p>
