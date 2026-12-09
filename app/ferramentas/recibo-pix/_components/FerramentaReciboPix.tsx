@@ -1,14 +1,29 @@
 
 'use client';
 
-import React, { useState, useRef } from 'react';
-import PreviewReciboPix, { type DadosReciboPix } from './PreviewReciboPix';
+import React, { useState, useRef, useEffect } from 'react';
+import { flushSync } from 'react-dom';
+import PreviewReciboPix, { type DadosReciboPix, type ProtecaoRecibo } from './PreviewReciboPix';
 import { verificarCpfCnpj } from '../../../lib/documento-br';
 import AdsKeeperWidget from '../../../components/ads/AdsKeeperWidget';
 import { yieldToMain } from '../../../lib/yield-to-main';
 import { ApoioPosDownload } from '@/components/apoio/ApoioPix';
 import { avisarDocumentoPronto } from '@/lib/documento-pronto';
 import { normalizarChavePix } from '../../../lib/pix-brcode';
+
+/** Código curto e aleatório para identificar cada PDF (ex.: RNH-7K2P-9QXD). O site não guarda os dados. */
+function novoCodigo(): string {
+  const alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  const c = Array.from(bytes, (b) => alfabeto[b % alfabeto.length]).join('');
+  return `RNH-${c.slice(0, 4)}-${c.slice(4)}`;
+}
+
+function agoraFormatado(): string {
+  const d = new Date();
+  return `${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+}
 
 // Componente principal que une o formulário e a pré-visualização
 export default function FerramentaReciboPix() {
@@ -25,7 +40,13 @@ export default function FerramentaReciboPix() {
     referente: 'Pagamento de serviço',
   });
   const [isGenerating, setIsGenerating] = useState(false);
+  const [protecao, setProtecao] = useState<ProtecaoRecibo>({ codigo: '', geradoEm: '' });
   const previewRef = useRef(null);
+
+  // Código só no cliente, para não divergir entre servidor e navegador.
+  useEffect(() => {
+    setProtecao({ codigo: novoCodigo(), geradoEm: '' });
+  }, []);
 
   // Aviso amigável quando o CPF/CNPJ (opcional) não confere nos dígitos verificadores
   const avisoDocumento = (valor: string) =>
@@ -47,6 +68,8 @@ export default function FerramentaReciboPix() {
     setIsGenerating(true);
 
     try {
+      // Cada PDF sai com um código novo e a data/hora exata em que foi gerado.
+      flushSync(() => setProtecao({ codigo: novoCodigo(), geradoEm: agoraFormatado() }));
       await yieldToMain();
       const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
         import('html2canvas'),
@@ -172,7 +195,7 @@ export default function FerramentaReciboPix() {
       <div className="lg:col-span-1 lg:sticky top-8 self-start">
         <h3 className="text-xl font-semibold text-gray-800 mb-4">Pré-visualização do Recibo</h3>
         <div ref={previewRef} className="mb-6">
-          <PreviewReciboPix data={formData} />
+          <PreviewReciboPix data={formData} protecao={protecao} />
         </div>
         <button 
           onClick={handleDownloadPdf}

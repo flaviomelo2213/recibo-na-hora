@@ -275,9 +275,10 @@ const guias: Guia[] = [
   },
   {
     slug: 'como-saber-se-comprovante-pix-e-falso',
-    title: 'Como saber se um comprovante Pix é falso',
-    description: 'Como saber se um comprovante Pix é falso: confira no extrato, peça o ID da transação, veja os sinais de fraude e o que fazer se você caiu no golpe.',
-    keywords: ['comprovante pix falso', 'como saber se comprovante pix é verdadeiro', 'golpe comprovante pix', 'id da transação pix', 'med pix devolução'],
+    title: 'Pix falso: como saber se o comprovante é verdadeiro',
+    seoTitle: 'Pix falso: como saber se o comprovante é verdadeiro | ReciboNaHora',
+    description: 'Recebeu um Pix e desconfia? Veja como saber se o comprovante é falso: confira no extrato, cuidado com Pix agendado, ID da transação e o que fazer se caiu no golpe.',
+    keywords: ['pix falso', 'comprovante pix falso', 'como saber se o pix é falso', 'como saber se comprovante pix é verdadeiro', 'golpe comprovante pix', 'pix agendado golpe', 'id da transação pix'],
     datePublished: '2026-11-12',
     category: 'Dúvidas Legais',
     readTime: '8 min',
@@ -347,17 +348,18 @@ const guias: Guia[] = [
     ],
     relatedLinks: [
       { href: '/ferramentas/recibo-pix', label: 'Recibo de recebimento via Pix' },
+      { href: '/guias/golpe-do-pix-agendado', label: 'Golpe do Pix agendado: o comprovante que é cancelado depois' },
       { href: '/guias/recibo-pix-como-funciona', label: 'Recibo de Pix: quando emitir e como funciona' },
-      { href: '/guias/comprovante-pix-falso-e-crime', label: 'Comprovante Pix falso é crime' },
+      { href: '/guias/comprovante-pix-falso-e-crime', label: 'Gerar Pix falso é crime: o que diz a lei' },
       { href: '/guias/como-conferir-recebedor-antes-de-pagar-pix', label: 'Como conferir quem vai receber antes de pagar um Pix' },
     ],
   },
   {
     slug: 'comprovante-pix-falso-e-crime',
-    title: 'Comprovante Pix falso é crime: como o golpe funciona e como se proteger',
-    seoTitle: 'Comprovante Pix falso é crime: entenda a lei e proteja-se | ReciboNaHora',
-    description: 'Gerar ou usar comprovante Pix falso é estelionato. Veja o que diz a lei, por que "geradores" e "simuladores" são armadilha e como vendedores se protegem.',
-    keywords: ['comprovante pix falso é crime', 'gerador de comprovante pix falso', 'simulador de comprovante pix', 'golpe do comprovante pix', 'estelionato pix'],
+    title: 'Gerar Pix falso é crime: o que diz a lei e como se proteger',
+    seoTitle: 'Gerar Pix falso é crime? Entenda a lei e proteja-se | ReciboNaHora',
+    description: 'Gerar ou usar comprovante de Pix falso é estelionato. Veja o que diz a lei, por que "geradores de pix falso" são armadilha e como vendedores se protegem.',
+    keywords: ['gerar pix falso', 'gerador de pix falso', 'comprovante pix falso é crime', 'pix falso é crime', 'simulador de pix', 'golpe do comprovante pix', 'estelionato pix'],
     datePublished: '2026-11-21',
     category: 'Dúvidas Legais',
     readTime: '7 min',
@@ -416,7 +418,7 @@ const guias: Guia[] = [
       { q: 'Recebi um comprovante falso. O banco devolve o dinheiro?', a: 'Não há o que devolver, porque nenhuma transferência foi feita para a sua conta. Registre um boletim de ocorrência com todas as provas e denuncie o perfil na plataforma onde a venda aconteceu.' },
     ],
     relatedLinks: [
-      { href: '/guias/como-saber-se-comprovante-pix-e-falso', label: 'Como saber se um comprovante Pix é falso' },
+      { href: '/guias/como-saber-se-comprovante-pix-e-falso', label: 'Pix falso: como saber se o comprovante é verdadeiro' },
       { href: '/guias/como-conferir-recebedor-antes-de-pagar-pix', label: 'Como conferir quem vai receber antes de pagar um Pix' },
       { href: '/ferramentas/recibo-pix', label: 'Recibo de recebimento via Pix' },
     ],
@@ -481,8 +483,119 @@ const guias: Guia[] = [
     ],
     relatedLinks: [
       { href: '/ferramentas/recibo-pix', label: 'Recibo de recebimento via Pix' },
-      { href: '/guias/comprovante-pix-falso-e-crime', label: 'Comprovante Pix falso é crime' },
-      { href: '/guias/como-saber-se-comprovante-pix-e-falso', label: 'Como saber se um comprovante Pix é falso' },
+      { href: '/guias/comprovante-pix-falso-e-crime', label: 'Gerar Pix falso é crime: o que diz a lei' },
+      { href: '/guias/como-saber-se-comprovante-pix-e-falso', label: 'Pix falso: como saber se o comprovante é verdadeiro' },
+    ],
+  },
+  {
+    slug: 'golpe-do-pix-agendado',
+    title: 'Golpe do Pix agendado: o comprovante que é cancelado depois',
+    seoTitle: 'Golpe do Pix agendado: como reconhecer e se proteger | ReciboNaHora',
+    description: 'No golpe do Pix agendado, a pessoa mostra o comprovante de um agendamento e cancela antes da data. Veja como reconhecer, como se proteger e o que fazer se caiu.',
+    keywords: ['golpe do pix agendado', 'pix agendado pode ser cancelado', 'comprovante de pix agendado', 'pix agendado é garantido', 'pix falso agendado'],
+    datePublished: '2026-12-09',
+    category: 'Segurança no Pix',
+    readTime: '5 min',
+    intro: 'O Pix agendado é útil para programar contas, mas virou ferramenta de golpe. O golpista agenda um Pix para uma data futura, envia o comprovante do agendamento como se o pagamento estivesse feito, leva o produto e cancela o agendamento antes da data. O comprovante é verdadeiro, mas o dinheiro nunca sai da conta. Este guia mostra como reconhecer esse golpe e a regra simples que acaba com ele.',
+    sections: [
+      {
+        h2: 'Como o golpe do Pix agendado funciona',
+        content: [
+          'O golpista combina a compra, normalmente por anúncio ou rede social, e diz que já pagou. Em seguida envia um comprovante que, à primeira vista, parece normal: tem o nome do vendedor, a chave Pix certa e o valor combinado.',
+          'A diferença está em um detalhe: o documento é de um Pix agendado para outra data. Enquanto a data não chega, quem agendou pode cancelar a operação pelo próprio aplicativo, e o dinheiro não sai da conta.',
+          'Depois de receber o produto, o golpista cancela o agendamento e desaparece. Como o comprovante foi emitido pelo próprio banco, a vítima costuma acreditar que o pagamento está garantido.',
+        ],
+      },
+      {
+        h2: 'Como reconhecer um comprovante de Pix agendado',
+        content: [
+          'Leia o documento inteiro, e não só o valor. Procure palavras como "agendado", "agendamento", "programado" ou "data do pagamento" com uma data diferente de hoje.',
+          'Compare a data da transação com o dia e a hora da conversa. Se a data é futura, o dinheiro ainda não saiu da conta de quem pagou.',
+          'Desconfie de explicações como "agendei porque meu limite do dia acabou" ou "o banco só libera amanhã". Elas são usadas justamente para justificar o agendamento.',
+          'Mesmo que o comprovante não mostre nenhum desses sinais, a conferência que vale é sempre a mesma: o valor precisa estar no extrato da sua conta.',
+        ],
+      },
+      {
+        h2: 'A regra que acaba com o golpe: só vale o que caiu no extrato',
+        content: [
+          'Pix agendado não é pagamento. Ele é só uma ordem programada, que pode ser cancelada até a data marcada. Por isso, para quem vende, a regra é simples: só entregue o produto ou serviço quando o valor aparecer no extrato da sua conta.',
+          'Se o cliente precisa mesmo agendar, combine que a entrega acontece depois que o dinheiro cair. Quem está pagando de boa-fé entende a regra.',
+          'Ative as notificações de Pix recebido no aplicativo do banco. Assim você vê a entrada na hora, sem depender de print ou PDF enviado por mensagem.',
+        ],
+      },
+      {
+        h2: 'Caí no golpe do Pix agendado. E agora?',
+        content: [
+          'Guarde tudo: o comprovante do agendamento, as conversas, o número de telefone, o perfil usado na negociação e o endereço de entrega, se houver.',
+          'Registre um boletim de ocorrência. Os tribunais já entenderam que apresentar o comprovante de um Pix agendado e cancelado para receber um produto mostra intenção de enganar e caracteriza estelionato.',
+          'Como nenhum dinheiro entrou na sua conta, não há transferência para contestar no banco. O caminho é a polícia e, se for o caso, uma ação para cobrar o prejuízo. Este conteúdo é informativo e não substitui a orientação de um advogado.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Pix agendado pode ser cancelado?', a: 'Sim. Até a data marcada, quem agendou pode cancelar o Pix pelo aplicativo do banco. Por isso o comprovante de um agendamento não garante que o dinheiro vai entrar.' },
+      { q: 'Comprovante de Pix agendado vale como pagamento?', a: 'Não. Ele mostra apenas que uma transferência foi programada. O pagamento só acontece quando o valor entra na conta de quem recebe, e isso se confere no extrato.' },
+      { q: 'Como saber se o comprovante é de um Pix agendado?', a: 'Procure as palavras "agendado" ou "agendamento" e confira a data da transação. Se for uma data futura, o dinheiro ainda não saiu. Na dúvida, espere o valor aparecer no seu extrato.' },
+      { q: 'Cancelar um Pix agendado depois de receber o produto é crime?', a: 'Pode ser. Usar o comprovante de um agendamento para receber um produto e cancelar depois foi considerado estelionato pela Justiça. Quem caiu no golpe deve registrar boletim de ocorrência.' },
+    ],
+    relatedLinks: [
+      { href: '/guias/como-saber-se-comprovante-pix-e-falso', label: 'Pix falso: como saber se o comprovante é verdadeiro' },
+      { href: '/guias/comprovante-pix-falso-e-crime', label: 'Gerar Pix falso é crime: o que diz a lei' },
+      { href: '/ferramentas/recibo-pix', label: 'Gerador de comprovante de pagamento Pix (recibo)' },
+    ],
+  },
+  {
+    slug: 'comprovante-pix-sem-propaganda-2027',
+    title: 'Comprovante do Pix sem propaganda: o que muda em março de 2027',
+    seoTitle: 'Comprovante do Pix sem propaganda e links a partir de março de 2027 | ReciboNaHora',
+    description: 'A partir de 1º de março de 2027, o Banco Central proíbe propaganda, ofertas e links nos comprovantes do Pix. Veja o que muda, por que e como isso ajuda a identificar golpes.',
+    keywords: ['comprovante pix sem propaganda', 'novas regras do pix 2027', 'banco central proíbe propaganda comprovante pix', 'instrução normativa bcb 774', 'comprovante pix com link golpe', 'mudança no comprovante do pix'],
+    datePublished: '2026-12-09',
+    category: 'Segurança no Pix',
+    readTime: '5 min',
+    intro: 'O Banco Central decidiu que, a partir de 1º de março de 2027, os comprovantes do Pix não poderão ter propaganda, ofertas comerciais nem links. A regra foi publicada em 3 de setembro de 2026, na Instrução Normativa BCB nº 774, e tem um objetivo claro: fazer do comprovante apenas um registro da transação e fechar uma porta usada por golpistas. Veja o que muda e como usar a nova regra para se proteger.',
+    sections: [
+      {
+        h2: 'O que muda no comprovante do Pix',
+        content: [
+          'Hoje é comum o comprovante trazer, junto com os dados da transferência, anúncios de empréstimo, parcelamento do próprio Pix, seguros ou cupons, muitas vezes com botões e links.',
+          'A partir de 1º de março de 2027, os bancos e instituições que oferecem o Pix ficam proibidos de incluir no comprovante propaganda, publicidade, ofertas comerciais, links ou qualquer conteúdo que não tenha relação com a transação. O documento passa a ter só as informações necessárias para identificar e comprovar o pagamento.',
+          'A regra vale tanto para transferências por chave Pix quanto para pagamentos em estabelecimentos.',
+        ],
+      },
+      {
+        h2: 'Por que o Banco Central fez essa mudança',
+        content: [
+          'Golpistas imitavam o visual dos comprovantes com propaganda e colocavam botões e links que levavam a páginas falsas, feitas para roubar dados e senhas de quem clicava.',
+          'Com o comprovante limpo, fica mais fácil desconfiar: depois de março de 2027, um comprovante de Pix com anúncio, oferta ou link para clicar estará fora do padrão e deve ser tratado como suspeito.',
+        ],
+      },
+      {
+        h2: 'Outras mudanças no mesmo pacote',
+        content: [
+          'Contestação de golpe (MED): os aplicativos deverão trocar termos técnicos por orientações simples e permitir que a vítima relate o golpe de forma guiada, já anexando documentos e prints no início do pedido.',
+          'Chaves salvas como favoritas: o aplicativo deverá mostrar um alerta quando os dados do titular de uma chave salva mudarem. Isso evita Pix por engano para celulares ou e-mails que foram cancelados e passaram para outra pessoa.',
+        ],
+      },
+      {
+        h2: 'O que continua igual: confira sempre no extrato',
+        content: [
+          'A nova regra ajuda a reconhecer comprovantes estranhos, mas não muda o principal: um comprovante, com ou sem propaganda, é só uma imagem ou um PDF. A única forma segura de saber se um Pix caiu é ver o valor no extrato da sua conta.',
+          'Continue desconfiando de Pix agendado, que pode ser cancelado antes da data, e de qualquer pressa para liberar um produto com base em um print.',
+          'Não clique em links que aparecem em comprovantes recebidos por mensagem. Para falar com o banco, entre sempre pelo aplicativo oficial.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Quando o comprovante do Pix deixa de ter propaganda?', a: 'A partir de 1º de março de 2027. A regra foi publicada pelo Banco Central em 3 de setembro de 2026, na Instrução Normativa BCB nº 774, e deu prazo para os bancos adaptarem os sistemas.' },
+      { q: 'Comprovante de Pix com link é golpe?', a: 'Depois de 1º de março de 2027, os comprovantes oficiais não poderão ter links nem ofertas. Um comprovante com link ou botão para clicar estará fora do padrão e deve ser tratado como suspeito. Nunca clique e confira o pagamento no extrato.' },
+      { q: 'A mudança vale para todos os bancos?', a: 'Sim. A regra faz parte do regulamento do Pix e vale para todas as instituições que oferecem o Pix, em transferências e em pagamentos a estabelecimentos.' },
+      { q: 'O comprovante sem propaganda prova que o Pix caiu?', a: 'Não. Ele continua sendo um documento que pode ser montado ou editado. Quem recebe deve sempre conferir a entrada do valor no extrato da própria conta.' },
+    ],
+    relatedLinks: [
+      { href: '/guias/como-saber-se-comprovante-pix-e-falso', label: 'Pix falso: como saber se o comprovante é verdadeiro' },
+      { href: '/guias/golpe-do-pix-agendado', label: 'Golpe do Pix agendado' },
+      { href: '/guias/como-conferir-recebedor-antes-de-pagar-pix', label: 'Como conferir quem vai receber antes de pagar um Pix' },
     ],
   },
 ]

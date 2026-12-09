@@ -28,7 +28,13 @@ export function brCodePedido(d: DadosReciboPix): string {
   return gerarBrCodeEstatico({ chave, nome: d.nomeBeneficiario, cidade: d.cidade, valor });
 }
 
-const PreviewReciboPix = ({ data }: { data: DadosReciboPix }) => {
+/** Proteções que saem sempre no PDF: código do documento e data/hora em que foi gerado. */
+export interface ProtecaoRecibo {
+  codigo: string;
+  geradoEm: string;
+}
+
+const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?: ProtecaoRecibo }) => {
   const [qrCodeUrl, setQrCodeUrl] = useState('');
   const [dataEmissao, setDataEmissao] = useState('');
 
@@ -53,7 +59,20 @@ const PreviewReciboPix = ({ data }: { data: DadosReciboPix }) => {
   const recebedor = data.nomeBeneficiario || '[nome do recebedor]';
 
   return (
-    <div id="recibo-pix-preview" className="bg-white rounded-lg shadow-lg p-8 border border-slate-300 w-full max-w-lg text-slate-800">
+    <div id="recibo-pix-preview" className="relative overflow-hidden bg-white rounded-lg shadow-lg p-8 border border-slate-300 w-full max-w-lg text-slate-800">
+      {/* Marca d'água: faz parte do documento e sai sempre no PDF (não é campo editável) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-around select-none">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className="whitespace-nowrap text-2xl font-black uppercase tracking-widest text-slate-900"
+            style={{ opacity: 0.06, transform: 'rotate(-28deg)' }}
+          >
+            Não é comprovante bancário
+          </span>
+        ))}
+      </div>
+      <div className="relative z-10">
       {/* Cabeçalho */}
       <div className="flex flex-col gap-2 pb-4 border-b-2 border-dashed border-slate-300 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="min-w-0 flex-1">
@@ -150,10 +169,23 @@ const PreviewReciboPix = ({ data }: { data: DadosReciboPix }) => {
       </div>
 
       {/* Rodapé fixo: faz parte do recibo e sai sempre no PDF */}
-      <p className="mt-8 pt-3 border-t border-slate-200 text-[11px] leading-snug text-slate-500 text-center">
-        Documento emitido por {recebedor} via recibonahora.com.br. Não é comprovante bancário: só tem validade
-        acompanhado do comprovante da transação emitido pelo banco.
-      </p>
+      <div className="mt-8 pt-3 border-t border-slate-200 text-[11px] leading-snug text-slate-600 text-center space-y-1">
+        <p className="font-semibold text-slate-800">
+          Quem recebe: confirme sempre a entrada do valor no extrato da sua conta bancária.
+          Pix agendado ainda não é pagamento: ele pode ser cancelado antes da data.
+        </p>
+        <p>
+          Documento emitido por {recebedor} via recibonahora.com.br. Não é comprovante bancário: só tem validade
+          acompanhado do comprovante da transação emitido pelo banco.
+        </p>
+        {protecao?.codigo && (
+          <p className="font-mono text-slate-500">
+            Código {protecao.codigo}
+            {protecao.geradoEm ? ` · gerado em ${protecao.geradoEm}` : ''} · saiba mais em recibonahora.com.br/verificar-recibo
+          </p>
+        )}
+      </div>
+      </div>
     </div>
   );
 };

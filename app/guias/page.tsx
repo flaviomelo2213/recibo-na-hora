@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
 }
 
-const CATEGORY_ORDER = ['Dúvidas Legais', 'Documentos Fiscais', 'Como Fazer']
+const CATEGORY_ORDER = ['Segurança no Pix', 'Dúvidas Legais', 'Documentos Fiscais', 'Como Fazer']
 
 export default function GuiasPage() {
   const guiasList = Object.values(GUIAS)

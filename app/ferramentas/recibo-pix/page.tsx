@@ -8,23 +8,39 @@ import EditorialTrustBox from "../../components/EditorialTrustBox";
 import RelatedDocuments from "../../components/RelatedDocuments";
 
 export const metadata: Metadata = {
-  title: "Recibo de Recebimento via Pix Grátis em PDF | ReciboNaHora",
+  title: { absolute: "Gerador de Comprovante de Pagamento Pix Grátis (Recibo em PDF) | ReciboNaHora" },
   description:
-    "Recibo de recebimento via Pix com QR Code para pagar, valor por extenso e motivo. Grátis e sem cadastro. Só vale junto com o comprovante do banco.",
-  keywords: ["recibo pix", "recibo de recebimento pix", "recibo de pagamento via pix", "recibo pix pdf"],
+    "Gerador grátis de comprovante de pagamento Pix para quem recebe: crie o recibo em PDF com QR Code, valor por extenso e motivo. Sem cadastro. Vale junto com o comprovante do banco.",
+  keywords: [
+    "gerador de comprovante pix grátis",
+    "gerador de comprovante de pagamento pix",
+    "criar comprovante de pagamento pix",
+    "recibo pix",
+    "recibo de recebimento pix",
+    "recibo de pagamento via pix",
+    "recibo pix pdf",
+  ],
   alternates: {
     canonical: "https://www.recibonahora.com.br/ferramentas/recibo-pix",
   },
   openGraph: {
-    title: "Recibo de Recebimento via Pix Grátis em PDF | ReciboNaHora",
+    title: "Gerador de Comprovante de Pagamento Pix Grátis | ReciboNaHora",
     description:
-      "Recibo de recebimento via Pix com QR Code para pagar, valor por extenso e motivo. Só vale junto com o comprovante do banco.",
+      "Crie grátis o comprovante de pagamento (recibo) de um Pix que você vai receber, com QR Code e valor por extenso. Vale junto com o comprovante do banco.",
     url: "https://www.recibonahora.com.br/ferramentas/recibo-pix",
     images: [{ url: "https://www.recibonahora.com.br/opengraph-image", width: 1200, height: 630, alt: "ReciboNaHora - Gerador gratuito de recibos e documentos" }],
   },
 };
 
 const faqItems = [
+  {
+    question: "Este gerador de comprovante Pix é grátis?",
+    answer: "Sim. O gerador é grátis, sem cadastro e sem limite. Ele cria o comprovante de pagamento no formato de recibo: um documento emitido por quem recebe o Pix, com os dados das duas partes, o valor por extenso, o motivo e um QR Code para pagar. O PDF é montado no seu próprio aparelho."
+  },
+  {
+    question: "Ele gera comprovante de Pix enviado pelo banco?",
+    answer: "Não, e nenhum site pode fazer isso de forma legítima. O comprovante da transferência só é emitido pelo aplicativo do banco de quem pagou. O que este gerador faz é o comprovante de pagamento emitido por quem recebe (o recibo), que explica o pagamento e só vale junto com o comprovante do banco. Cada PDF sai com marca d'água, código e data e hora em que foi gerado."
+  },
   {
     question: "Qual é a diferença entre o recibo e o comprovante do Pix?",
     answer: "O comprovante é emitido pelo aplicativo do banco e mostra que a transferência foi feita. O recibo é emitido por quem vai receber: diz quem paga, quanto e por qual motivo, e traz o QR Code para pagar. O recibo só tem validade junto com o comprovante da transação, e somente o banco emite esse comprovante."
@@ -65,19 +81,20 @@ export default function ReciboPixPage() {
         items={[
           { label: "Início", href: "/" },
           { label: "Ferramentas", href: "/ferramentas" },
-          { label: "Recibo de recebimento via Pix" },
+          { label: "Gerador de comprovante de pagamento Pix" },
         ]}
       />
 
       <div className="page-hero text-center mb-12">
         <span className="bg-blue-100 text-blue-800 text-sm font-bold px-4 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">
-          Ferramenta Popular
+          Grátis e sem cadastro
         </span>
         <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">
-          Recibo de Recebimento via Pix
+          Gerador de Comprovante de Pagamento Pix Grátis
         </h1>
         <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-          Preencha seus dados e a sua chave Pix, envie o PDF a quem vai pagar e receba pelo QR Code.
+          Crie o recibo de recebimento via Pix: preencha seus dados e a sua chave, envie o PDF a quem vai pagar e
+          receba pelo QR Code.
           <strong className="block mt-2 text-slate-800">O recibo só tem validade junto com o comprovante da transação emitido pelo banco.</strong>
         </p>
       </div>
@@ -88,6 +105,20 @@ export default function ReciboPixPage() {
       </div>
 
       <div className="max-w-3xl mx-auto mb-16 space-y-8 text-slate-700">
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">Como funciona o gerador de comprovante de pagamento Pix</h2>
+          <p className="leading-relaxed">
+            No Brasil, o recibo é o comprovante de pagamento emitido por quem recebe. Este gerador cria esse documento
+            em PDF, de graça: você informa quem paga, o valor e o motivo, e o recibo já sai com o valor por extenso e um
+            QR Code Pix para pagar na sua chave. É o documento que prestadores de serviço, autônomos, locadores e quem
+            vende algo usam para registrar por escrito a que se refere cada Pix recebido.
+          </p>
+          <p className="leading-relaxed mt-3">
+            Para proteger você e quem paga, todo PDF sai com marca d&apos;água &quot;Não é comprovante bancário&quot;,
+            um código próprio, a data e a hora em que foi gerado e o aviso para conferir o valor no extrato. Essas
+            informações fazem parte do documento e não podem ser removidas no gerador.
+          </p>
+        </div>
         <div>
           <h2 className="text-2xl font-bold text-slate-900 mb-3">O que é o recibo de recebimento via Pix?</h2>
           <p className="leading-relaxed">
@@ -105,13 +136,21 @@ export default function ReciboPixPage() {
             certeza de que um Pix caiu, confira o extrato no aplicativo do seu banco, e não uma imagem enviada por
             mensagem.
           </p>
-          <p className="leading-relaxed mt-3">
-            Recebeu um comprovante e ficou em dúvida? Veja{" "}
-            <a href="/guias/como-saber-se-comprovante-pix-e-falso" className="font-semibold underline">
-              como saber se um comprovante Pix é falso
-            </a>{" "}
-            e o que fazer se você caiu em um golpe.
-          </p>
+        </div>
+        <div className="rounded-xl border-2 border-amber-400 bg-amber-50 p-5">
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">Como se proteger de golpes com Pix</h2>
+          <ul className="list-disc pl-6 space-y-1.5">
+            <li><strong>Confira sempre no extrato.</strong> Só entregue o produto ou serviço quando o valor aparecer na sua conta. Print e PDF não provam pagamento.</li>
+            <li><strong>Cuidado com Pix agendado.</strong> O comprovante de agendamento não é pagamento: o golpista pode cancelar antes da data.</li>
+            <li><strong>Desconfie de pressa.</strong> Pedido para &quot;liberar logo&quot; com base em um comprovante é o sinal mais comum de golpe.</li>
+            <li><strong>Quem paga confere o nome no banco.</strong> Antes de confirmar, o aplicativo mostra quem vai receber.</li>
+          </ul>
+          <ul className="mt-4 space-y-1.5 text-sm">
+            <li><a href="/guias/como-saber-se-comprovante-pix-e-falso" className="font-semibold underline">Pix falso: como saber se o comprovante é verdadeiro →</a></li>
+            <li><a href="/guias/golpe-do-pix-agendado" className="font-semibold underline">Golpe do Pix agendado: o comprovante que é cancelado depois →</a></li>
+            <li><a href="/guias/comprovante-pix-falso-e-crime" className="font-semibold underline">Gerar ou usar Pix falso é crime: o que diz a lei →</a></li>
+            <li><a href="/guias/comprovante-pix-sem-propaganda-2027" className="font-semibold underline">Comprovante do Pix sem propaganda a partir de março de 2027 →</a></li>
+          </ul>
         </div>
         <div>
           <h2 className="text-2xl font-bold text-slate-900 mb-3">Quando usar</h2>
