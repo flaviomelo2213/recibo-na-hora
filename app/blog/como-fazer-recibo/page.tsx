@@ -147,7 +147,7 @@ export default function ComoFazerReciboPage() {
               <h2 className="text-2xl font-bold text-stone-900 mb-4">Como fazer um recibo passo a passo</h2>
               <div className="space-y-4">
                 {[
-                  ['Acesse o gerador de recibos', 'Abra o ReciboNaHora.com.br e clique em "Recibo Simples" ou "Recibo com PIX".'],
+                  ['Acesse o gerador de recibos', 'Abra o ReciboNaHora.com.br e clique em "Recibo Simples".'],
                   ['Preencha os dados do recebedor', 'Informe seu nome completo e CPF (ou razão social e CNPJ se tiver empresa).'],
                   ['Preencha os dados do pagador', 'Nome e CPF de quem está pagando.'],
                   ['Informe o valor e a descrição', 'O valor em reais e o que está sendo pago (ex: "serviço de pintura residencial").'],
@@ -176,8 +176,8 @@ export default function ComoFazerReciboPage() {
                 <Link href="/ferramentas/recibo-simples" className="inline-flex items-center gap-2 bg-stone-900 text-white px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-stone-700 transition">
                   Recibo Simples
                 </Link>
-                <Link href="/ferramentas/recibo-pix" className="inline-flex items-center gap-2 bg-amber-500 text-stone-900 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-amber-400 transition">
-                  Recibo com PIX
+                <Link href="/ferramentas/cobranca-pix" className="inline-flex items-center gap-2 bg-amber-500 text-stone-900 px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-amber-400 transition">
+                  Cobrança via Pix
                 </Link>
                 <Link href="/ferramentas/imobiliario" className="inline-flex items-center gap-2 border border-stone-300 text-stone-700 px-4 py-2.5 rounded-xl text-sm font-semibold hover:border-stone-500 transition">
                   Recibo de Aluguel

@@ -183,7 +183,7 @@ export default function HomePage() {
       {/* DESTAQUE — Recibo PIX (ferramenta mais acessada). Sem <h2> para não alterar a hierarquia de títulos. */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 -mt-10 sm:-mt-12">
         <Link
-          href="/ferramentas/recibo-pix"
+          href="/ferramentas/cobranca-pix"
           className="group flex flex-col sm:flex-row sm:items-center gap-5 bg-white border-2 border-blue-200 hover:border-blue-900 rounded-2xl p-6 sm:p-7 shadow-xl shadow-blue-900/10 transition-colors"
         >
           <div className="w-14 h-14 rounded-xl bg-blue-900 flex items-center justify-center flex-shrink-0">
@@ -193,9 +193,9 @@ export default function HomePage() {
             <span className="inline-block text-xs font-semibold uppercase tracking-wide text-green-700 bg-green-100 rounded-full px-3 py-1 mb-2">
               Mais usado
             </span>
-            <p className="text-xl sm:text-2xl font-bold text-slate-900">Recibo com PIX</p>
+            <p className="text-xl sm:text-2xl font-bold text-slate-900">Cobrança via Pix</p>
             <p className="text-slate-600 mt-1">
-              Recibo moderno com QR Code PIX para facilitar a quitação. Grátis, sem cadastro, em PDF.
+              Gere o QR Code Pix com valor e descrição em segundos e envie a cobrança pelo WhatsApp. Grátis, sem cadastro.
             </p>
           </div>
           <span className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-900 group-hover:bg-blue-800 text-white font-semibold rounded-lg transition-colors whitespace-nowrap">

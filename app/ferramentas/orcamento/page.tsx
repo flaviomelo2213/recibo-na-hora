@@ -125,7 +125,7 @@ export default function OrcamentoPage() {
             <h4 className="font-bold text-stone-800 mb-4">Outras Ferramentas Úteis</h4>
             <ul className="space-y-3 text-sm font-medium">
               <li><a href="/ferramentas/recibo-simples" className="text-amber-700 hover:text-amber-800 hover:underline">› Gerador de Recibo Simples</a></li>
-              <li><a href="/ferramentas/recibo-pix" className="text-amber-700 hover:text-amber-800 hover:underline">› Gerador de Recibo PIX</a></li>
+              <li><a href="/ferramentas/cobranca-pix" className="text-amber-700 hover:text-amber-800 hover:underline">› Gerador de Cobrança via Pix</a></li>
               <li><a href="/ferramentas/vale-transporte" className="text-amber-700 hover:text-amber-800 hover:underline">› Calculadora de Vale-Transporte</a></li>
               <li><a href="/ferramentas/nota-promissoria" className="text-amber-700 hover:text-amber-800 hover:underline">› Gerador de Nota Promissória</a></li>
             </ul>

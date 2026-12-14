@@ -236,7 +236,7 @@ export default function RootLayout({
                 <div>
                   <h4 className="font-semibold text-stone-900 mb-4">Ferramentas</h4>
                   <ul className="space-y-3 text-sm text-stone-600">
-                    <li><a href="/ferramentas/recibo-pix" className="hover:text-amber-600 transition-colors">Recibo com PIX</a></li>
+                    <li><a href="/ferramentas/cobranca-pix" className="hover:text-amber-600 transition-colors">Cobrança via Pix</a></li>
                     <li><a href="/contrato-locacao" className="hover:text-amber-600 transition-colors">Contrato de Aluguel</a></li>
                     <li><a href="/ferramentas/calculadora-rescisao" className="hover:text-amber-600 transition-colors">Calculadora Trabalhista</a></li>
                     <li><a href="/ferramentas/orcamento" className="hover:text-amber-600 transition-colors">Gerador de Orçamento</a></li>

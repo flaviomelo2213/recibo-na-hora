@@ -133,7 +133,7 @@ export const MODELOS: Record<string, ModeloData> = {
     ],
     relatedLinks: [
       { href: '/ferramentas/recibo-simples', label: 'Recibo Simples' },
-      { href: '/ferramentas/recibo-pix', label: 'Recibo com PIX' },
+      { href: '/ferramentas/cobranca-pix', label: 'Cobrança via Pix (QR Code)' },
       { href: '/guias/recibo-tem-valor-legal', label: 'Validade Jurídica do Recibo' },
     ],
   },
@@ -173,7 +173,7 @@ export const MODELOS: Record<string, ModeloData> = {
     ],
     relatedLinks: [
       { href: '/ferramentas/recibo-simples', label: 'Recibo Simples' },
-      { href: '/ferramentas/recibo-pix', label: 'Recibo com PIX' },
+      { href: '/ferramentas/cobranca-pix', label: 'Cobrança via Pix (QR Code)' },
       { href: '/blog/como-fazer-recibo', label: 'Como Fazer um Recibo' },
     ],
   },
@@ -224,7 +224,7 @@ export const MODELOS: Record<string, ModeloData> = {
     h1: 'Modelo de Recibo de Pagamento via PIX',
     metaDescription: 'Modelo gratuito de recibo para pagamentos via PIX, com QR Code para pagar. Vale junto com o comprovante do banco. Gere em PDF online, sem cadastro.',
     description: 'O recibo informa quem paga, quanto e por quê, com a chave e o QR Code PIX de quem recebe. Junto com o comprovante do banco, ele formaliza a quitação.',
-    toolHref: '/ferramentas/recibo-pix',
+    toolHref: '/ferramentas/cobranca-pix',
     toolLabel: 'Gerar Recibo PIX Grátis',
     whatIs: 'O recibo de pagamento via PIX complementa o comprovante da transação bancária. Ele especifica exatamente o que está sendo pago — serviço, produto ou dívida — e só tem validade junto com o comprovante emitido pelo banco.',
     whenToUse: ['Serviços pagos via PIX entre pessoas físicas', 'Compra e venda de produtos usados entre particulares', 'Pagamento de aluguel via PIX', 'Quando o contratante pede comprovante além do extrato bancário'],
@@ -234,7 +234,7 @@ export const MODELOS: Record<string, ModeloData> = {
       { q: 'Recibo PIX tem validade jurídica?', a: 'Somente junto com o comprovante da transação emitido pelo banco. O comprovante prova a transferência e o recibo mostra a que o pagamento se refere. Sozinho, o recibo não prova pagamento. Guarde os dois.' },
       { q: 'E se o PIX cair na conta errada?', a: 'O recibo não resolve erros de transferência. Em caso de PIX enviado para conta errada, contate imediatamente seu banco para solicitar devolução via MED (Mecanismo Especial de Devolução).' },
     ],
-    relatedLinks: [{ href: '/ferramentas/recibo-pix', label: 'Recibo com PIX' }, { href: '/ferramentas/recibo-simples', label: 'Recibo Simples' }, { href: '/blog/como-fazer-recibo', label: 'Como Fazer um Recibo' }],
+    relatedLinks: [{ href: '/ferramentas/cobranca-pix', label: 'Cobrança via Pix (QR Code)' }, { href: '/ferramentas/recibo-simples', label: 'Recibo Simples' }, { href: '/blog/como-fazer-recibo', label: 'Como Fazer um Recibo' }],
   },
   'recibo-salario': {
     slug: 'recibo-salario',

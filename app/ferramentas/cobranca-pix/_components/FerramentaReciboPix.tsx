@@ -3,7 +3,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { flushSync } from 'react-dom';
-import PreviewReciboPix, { type DadosReciboPix, type ProtecaoRecibo } from './PreviewReciboPix';
+import PreviewReciboPix, { brCodePedido, type DadosReciboPix, type ProtecaoRecibo } from './PreviewReciboPix';
 import { verificarCpfCnpj } from '../../../lib/documento-br';
 import AdsKeeperWidget from '../../../components/ads/AdsKeeperWidget';
 import { yieldToMain } from '../../../lib/yield-to-main';
@@ -37,9 +37,10 @@ export default function FerramentaReciboPix() {
     cpfCnpjPagador: '',
     valor: '',
     cidade: '',
-    referente: 'Pagamento de serviço',
+    referente: '',
   });
   const [isGenerating, setIsGenerating] = useState(false);
+  const [copiado, setCopiado] = useState(false);
   const [protecao, setProtecao] = useState<ProtecaoRecibo>({ codigo: '', geradoEm: '' });
   const previewRef = useRef(null);
 
@@ -60,6 +61,34 @@ export default function FerramentaReciboPix() {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const copiaECola = brCodePedido(formData);
+
+  /** Mensagem pronta para o WhatsApp: valor, descrição, Pix Copia e Cola e o aviso para conferir o nome. */
+  const mensagemWhatsApp = () => {
+    const linhas = [
+      `Olá${formData.nomePagador.trim() ? `, ${formData.nomePagador.trim()}` : ''}! Segue a cobrança via Pix:`,
+      `Valor: R$ ${formData.valor}`,
+      formData.referente.trim() ? `Referente a: ${formData.referente.trim()}` : '',
+      '',
+      'Pix Copia e Cola:',
+      copiaECola,
+      '',
+      `Antes de confirmar, confira no app do banco se quem recebe é ${formData.nomeBeneficiario.trim()}.`,
+    ];
+    return linhas.filter((l, i) => l !== '' || i === 3 || i === 6).join('\n');
+  };
+
+  const copiarCodigo = async () => {
+    if (!copiaECola) return;
+    try {
+      await navigator.clipboard.writeText(copiaECola);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2500);
+    } catch {
+      setCopiado(false);
+    }
   };
 
   // Função para gerar o PDF
@@ -103,7 +132,7 @@ export default function FerramentaReciboPix() {
       const largura = canvas.width * escala;
       const altura = canvas.height * escala;
       pdf.addImage(imgData, 'JPEG', (210 - largura) / 2, margem, largura, altura);
-      pdf.save(`recibo-pix-${formData.id || 'doc'}.pdf`);
+      pdf.save(`cobranca-pix-${formData.id || 'doc'}.pdf`);
       avisarDocumentoPronto();
     } finally {
       setIsGenerating(false);
@@ -116,15 +145,15 @@ export default function FerramentaReciboPix() {
       {/* Coluna 1: Formulário de Entrada */}
       <div className="lg:col-span-1">
         <div className="space-y-5 p-4 sm:p-6 border border-gray-200 rounded-lg shadow-sm">
-          <h3 className="text-xl font-semibold text-gray-800">Preencha os Dados do Recibo</h3>
+          <h3 className="text-xl font-semibold text-gray-800">Preencha os dados da cobrança</h3>
 
           {/* Seção: Beneficiário (Quem Recebe) */}
           <div className="border-b border-gray-200 pb-4">
-            <h4 className="text-lg font-semibold text-blue-700 mb-3">Beneficiário (Quem Recebe)</h4>
+            <h4 className="text-lg font-semibold text-blue-700 mb-3">Quem cobra (recebe o Pix)</h4>
 
             <div className="space-y-3">
               <div>
-                <label htmlFor="nomeBeneficiario" className="block text-sm font-medium text-gray-900">Nome Completo *</label>
+                <label htmlFor="nomeBeneficiario" className="block text-sm font-medium text-gray-900">Nome completo ou nome da empresa *</label>
                 <input type="text" name="nomeBeneficiario" id="nomeBeneficiario" value={formData.nomeBeneficiario} onChange={handleInputChange} className="mt-1 w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ex: João da Silva" required />
               </div>
 
@@ -137,7 +166,7 @@ export default function FerramentaReciboPix() {
               <div>
                 <label htmlFor="chavePix" className="block text-sm font-medium text-gray-900">Chave PIX de Destino *</label>
                 <input type="text" name="chavePix" id="chavePix" value={formData.chavePix} onChange={handleInputChange} className="mt-1 w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="CPF, CNPJ, Celular, E-mail ou Chave Aleatória" required />
-                <p className="mt-1 text-xs text-gray-500">Informe a chave PIX que receberá o pagamento. Celular com DDD (ex.: (11) 91234-5678), CPF/CNPJ, e-mail ou chave aleatória.</p>
+                <p className="mt-1 text-xs text-gray-500">Use uma chave sua, no mesmo nome informado acima. Celular com DDD (ex.: (11) 91234-5678), CPF/CNPJ, e-mail ou chave aleatória.</p>
                 {formData.chavePix.trim() && !normalizarChavePix(formData.chavePix) && (
                   <p className="mt-1 text-xs text-amber-700" role="status">
                     Não reconhecemos essa chave Pix, então o QR Code de pagamento não será gerado. Confira se digitou certo.
@@ -149,12 +178,12 @@ export default function FerramentaReciboPix() {
 
           {/* Seção: Pagador (Quem Paga) */}
           <div className="border-b border-gray-200 pb-4">
-            <h4 className="text-lg font-semibold text-green-700 mb-3">Pagador (Quem Paga)</h4>
+            <h4 className="text-lg font-semibold text-green-700 mb-3">Quem paga (opcional)</h4>
 
             <div className="space-y-3">
               <div>
-                <label htmlFor="nomePagador" className="block text-sm font-medium text-gray-900">Nome Completo *</label>
-                <input type="text" name="nomePagador" id="nomePagador" value={formData.nomePagador} onChange={handleInputChange} className="mt-1 w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ex: Maria Oliveira" required />
+                <label htmlFor="nomePagador" className="block text-sm font-medium text-gray-900">Nome do cliente</label>
+                <input type="text" name="nomePagador" id="nomePagador" value={formData.nomePagador} onChange={handleInputChange} className="mt-1 w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ex: Maria Oliveira" />
               </div>
 
               <div>
@@ -167,7 +196,7 @@ export default function FerramentaReciboPix() {
 
           {/* Seção: Detalhes do Pagamento */}
           <div>
-            <h4 className="text-lg font-semibold text-gray-700 mb-3">Detalhes do Pagamento</h4>
+            <h4 className="text-lg font-semibold text-gray-700 mb-3">O que está sendo cobrado</h4>
 
             <div className="space-y-3">
               <div>
@@ -177,11 +206,12 @@ export default function FerramentaReciboPix() {
 
               <div>
                 <label htmlFor="referente" className="block text-sm font-medium text-gray-900">Referente a *</label>
-                <input type="text" name="referente" id="referente" value={formData.referente} onChange={handleInputChange} className="mt-1 w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ex: Venda de produto X" required />
+                <input type="text" name="referente" id="referente" value={formData.referente} onChange={handleInputChange} className="mt-1 w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ex: Aula de violão - dezembro" required />
+                <p className="mt-1 text-xs text-gray-500">Vai no PDF e dentro do QR Code (até 40 letras, sem acento). Muitos apps de banco mostram esse texto a quem paga.</p>
               </div>
 
               <div>
-                <label htmlFor="cidade" className="block text-sm font-medium text-gray-900">Cidade da Emissão</label>
+                <label htmlFor="cidade" className="block text-sm font-medium text-gray-900">Sua cidade</label>
                 <input type="text" name="cidade" id="cidade" value={formData.cidade} onChange={handleInputChange} className="mt-1 w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ex: São Paulo" />
               </div>
 
@@ -193,7 +223,7 @@ export default function FerramentaReciboPix() {
 
       {/* Coluna 2: Pré-visualização e Ações */}
       <div className="lg:col-span-1 lg:sticky top-8 self-start">
-        <h3 className="text-xl font-semibold text-gray-800 mb-4">Pré-visualização do Recibo</h3>
+        <h3 className="text-xl font-semibold text-gray-800 mb-4">Pré-visualização da cobrança</h3>
         <div ref={previewRef} className="mb-6">
           <PreviewReciboPix data={formData} protecao={protecao} />
         </div>
@@ -203,15 +233,39 @@ export default function FerramentaReciboPix() {
           className="w-full bg-blue-600 text-white font-bold py-4 px-4 rounded-lg shadow-md hover:bg-blue-700 transition-colors disabled:bg-blue-300 disabled:cursor-not-allowed flex items-center justify-center gap-3"
         >
           <i className="fa-solid fa-file-arrow-down"></i>
-          {isGenerating ? 'Gerando PDF...' : 'Baixar Recibo em PDF'}
+          {isGenerating ? 'Gerando PDF...' : 'Baixar cobrança em PDF'}
         </button>
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <a
+            href={copiaECola ? `https://wa.me/?text=${encodeURIComponent(mensagemWhatsApp())}` : undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-disabled={!copiaECola}
+            className={`flex items-center justify-center gap-2 rounded-lg py-3 px-4 font-bold text-white shadow-md transition-colors ${copiaECola ? 'bg-green-600 hover:bg-green-700' : 'pointer-events-none bg-green-300'}`}
+          >
+            <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            Enviar no WhatsApp
+          </a>
+          <button
+            type="button"
+            onClick={copiarCodigo}
+            disabled={!copiaECola}
+            className="flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white py-3 px-4 font-bold text-slate-800 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-400"
+          >
+            <i className="fa-regular fa-copy" aria-hidden="true"></i>
+            {copiado ? 'Código copiado!' : 'Copiar Pix Copia e Cola'}
+          </button>
+        </div>
+        {!copiaECola && (
+          <p className="mt-2 text-xs text-gray-600 text-center">Preencha seu nome, a chave Pix e o valor para liberar o QR Code, o WhatsApp e o código.</p>
+        )}
         <p className="mt-3 text-xs text-gray-600 text-center">
           Ao baixar, você declara que os dados são verdadeiros e que a chave Pix informada é sua.
         </p>
         <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
           <p className="font-semibold">
             <i className="fa-solid fa-shield-halved mr-2" aria-hidden="true"></i>
-            Este recibo só vale com o comprovante bancário
+            Cobrança não é comprovante de pagamento
           </p>
           <p className="mt-1">
             O documento é um pedido de pagamento. O pagamento só se confirma pelo comprovante da transação emitido pelo

@@ -77,6 +77,8 @@ const nextConfig = {
         destination: 'https://www.recibonahora.com.br/reforma-tributaria/calculadora',
         permanent: true,
       },
+      // 14/12/2026: a ferramenta Pix virou "Gerador de Cobrança via Pix".
+      { source: '/ferramentas/recibo-pix', destination: '/ferramentas/cobranca-pix', permanent: true },
       {
         source: '/gerar/venda_veiculo',
         destination: '/gerar/venda-veiculo',

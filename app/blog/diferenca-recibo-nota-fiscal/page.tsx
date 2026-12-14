@@ -178,7 +178,7 @@ export default function DiferencaReciboNotaFiscalPage() {
               <div className="grid sm:grid-cols-3 gap-3">
                 {[
                   ['/ferramentas/recibo-simples', 'Recibo Simples'],
-                  ['/ferramentas/recibo-pix', 'Recibo com PIX'],
+                  ['/ferramentas/cobranca-pix', 'Cobrança via Pix'],
                   ['/ferramentas/recibo-rpa', 'Recibo de Autônomo (RPA)'],
                 ].map(([href, label]) => (
                   <Link key={href} href={href} className="bg-white border border-stone-200 hover:border-amber-400 text-stone-800 px-4 py-3 rounded-xl text-sm font-semibold text-center hover:shadow-sm transition">

@@ -25,7 +25,7 @@ export function brCodePedido(d: DadosReciboPix): string {
   const chave = normalizarChavePix(d.chavePix);
   const valor = valorBrCode(parseValorBR(d.valor));
   if (!chave || !valor || !d.nomeBeneficiario.trim()) return '';
-  return gerarBrCodeEstatico({ chave, nome: d.nomeBeneficiario, cidade: d.cidade, valor });
+  return gerarBrCodeEstatico({ chave, nome: d.nomeBeneficiario, cidade: d.cidade, valor, descricao: d.referente });
 }
 
 /** Proteções que saem sempre no PDF: código do documento e data/hora em que foi gerado. */
@@ -76,9 +76,9 @@ const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?:
       {/* Cabeçalho */}
       <div className="flex flex-col gap-2 pb-4 border-b-2 border-dashed border-slate-300 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="min-w-0 flex-1">
-          <h2 className="text-2xl font-bold text-slate-900">Recibo de Recebimento via Pix</h2>
+          <h2 className="text-2xl font-bold text-slate-900">Cobrança via Pix</h2>
           <p className="mt-1 text-sm text-slate-700 break-words">
-            Pedido de pagamento via Pix. Pague na chave informada e guarde o comprovante do seu banco.
+            Pedido de pagamento. Pague pelo QR Code ou Pix Copia e Cola e guarde o comprovante do seu banco.
           </p>
         </div>
         <span className="order-first self-end shrink-0 whitespace-nowrap font-mono text-lg text-slate-700 font-bold sm:order-last sm:self-start">Nº {data.id || '0001'}</span>
@@ -86,17 +86,17 @@ const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?:
 
       {/* Aviso em destaque: faz parte do documento e sai sempre no PDF */}
       <div className="mt-4 rounded-md border-2 border-amber-500 bg-amber-50 p-3 text-sm text-amber-900">
-        <p className="font-bold uppercase tracking-wide">Válido somente com o comprovante bancário</p>
+        <p className="font-bold uppercase tracking-wide">Isto é uma cobrança, não um comprovante</p>
         <p className="mt-1 break-words">
-          Este recibo só tem validade acompanhado do comprovante da transação emitido pelo banco.
-          Sozinho, ele não prova que o pagamento foi feito.
+          Este documento pede um pagamento. Ele não prova que o pagamento foi feito: só o comprovante emitido pelo
+          banco e o valor no extrato de quem cobra confirmam o Pix.
         </p>
       </div>
 
       {/* Partes */}
       <div className="py-6 space-y-4">
         <div className="p-4 rounded-md border border-slate-200">
-          <p className="text-xs text-slate-500 mb-2 font-semibold uppercase tracking-wide">Recebedor (emitente deste recibo)</p>
+          <p className="text-xs text-slate-500 mb-2 font-semibold uppercase tracking-wide">Quem cobra (recebe o Pix)</p>
           <div className="space-y-1">
             <p className="font-medium text-slate-900">{data.nomeBeneficiario || '[NOME DO RECEBEDOR]'}</p>
             {data.cpfBeneficiario && <p className="text-sm text-slate-600">CPF/CNPJ: {data.cpfBeneficiario}</p>}
@@ -104,13 +104,15 @@ const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?:
           </div>
         </div>
 
-        <div className="p-4 rounded-md border border-slate-200">
-          <p className="text-xs text-slate-500 mb-2 font-semibold uppercase tracking-wide">Pagador</p>
-          <div className="space-y-1">
-            <p className="font-medium text-slate-900">{data.nomePagador || '[NOME DO PAGADOR]'}</p>
-            {data.cpfCnpjPagador && <p className="text-sm text-slate-600">CPF/CNPJ: {data.cpfCnpjPagador}</p>}
+        {data.nomePagador.trim() && (
+          <div className="p-4 rounded-md border border-slate-200">
+            <p className="text-xs text-slate-500 mb-2 font-semibold uppercase tracking-wide">Quem paga</p>
+            <div className="space-y-1">
+              <p className="font-medium text-slate-900">{data.nomePagador}</p>
+              {data.cpfCnpjPagador && <p className="text-sm text-slate-600">CPF/CNPJ: {data.cpfCnpjPagador}</p>}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Valor — visual sóbrio, sem gradiente */}
         <div className="p-4 rounded-md border-2 border-slate-800">
@@ -123,12 +125,11 @@ const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?:
 
         <div className="pt-2">
           <p className="text-sm text-slate-700 leading-relaxed break-words">
-            Pagador: <strong className="font-bold">{data.nomePagador || '[PAGADOR]'}</strong>. Referente a:{' '}
-            <strong className="font-bold">{data.referente || '[DESCRIÇÃO DO PAGAMENTO]'}</strong>.
+            Referente a: <strong className="font-bold">{data.referente || '[DESCRIÇÃO DA COBRANÇA]'}</strong>.
           </p>
           <p className="mt-2 text-sm text-slate-700 leading-relaxed break-words">
-            Depois de pago, este documento serve como recibo de quitação, desde que acompanhado do comprovante da
-            transação emitido pelo banco.
+            Depois de pagar, guarde o comprovante do seu banco. Se precisar de quitação por escrito, peça a quem cobrou
+            um recibo de pagamento.
           </p>
         </div>
       </div>
@@ -161,7 +162,7 @@ const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?:
       <div className="flex justify-between items-end mt-12 pt-8 border-t border-slate-200">
         <div className="w-2/5">
           <div className="border-b border-slate-400 mb-2" />
-          <p className="text-center text-xs text-slate-600">{data.nomeBeneficiario || 'Assinatura do recebedor'}</p>
+          <p className="text-center text-xs text-slate-600">{data.nomeBeneficiario || 'Assinatura de quem cobra'}</p>
         </div>
         <div className="text-right">
           <p className="font-medium text-slate-800">{data.cidade || 'Sua cidade'}, {dataEmissao}</p>
@@ -175,8 +176,8 @@ const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?:
           Pix agendado ainda não é pagamento: ele pode ser cancelado antes da data.
         </p>
         <p>
-          Documento emitido por {recebedor} via recibonahora.com.br. Não é comprovante bancário: só tem validade
-          acompanhado do comprovante da transação emitido pelo banco.
+          Cobrança emitida por {recebedor} via recibonahora.com.br. Não é comprovante bancário: o pagamento só se
+          confirma pelo comprovante da transação emitido pelo banco.
         </p>
         {protecao?.codigo && (
           <p className="font-mono text-slate-500">

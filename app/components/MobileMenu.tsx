@@ -53,8 +53,8 @@ export default function MobileMenu({ isOpen, setIsOpen }: MobileMenuProps) {
                 <Link href="/ferramentas/recibo-simples" className="block px-3 py-2 text-sm hover:bg-amber-50 rounded transition" onClick={() => setIsOpen(false)}>
                   Recibo Simples
                 </Link>
-                <Link href="/ferramentas/recibo-pix" className="block px-3 py-2 text-sm hover:bg-amber-50 rounded transition" onClick={() => setIsOpen(false)}>
-                  Recibo com PIX
+                <Link href="/ferramentas/cobranca-pix" className="block px-3 py-2 text-sm hover:bg-amber-50 rounded transition" onClick={() => setIsOpen(false)}>
+                  Cobrança via Pix
                 </Link>
                 <Link href="/ferramentas/imobiliario" className="block px-3 py-2 text-sm hover:bg-amber-50 rounded transition" onClick={() => setIsOpen(false)}>
                   Recibo de Aluguel

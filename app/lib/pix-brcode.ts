@@ -1,7 +1,7 @@
 /**
  * BR Code estático do Pix (padrão EMV do Banco Central).
- * Usado no apoio voluntário ao site e no pedido de pagamento do Recibo Pix
- * (QR Code que o pagador escaneia para pagar ao recebedor que emitiu o documento).
+ * Usado no apoio voluntário ao site, na Cobrança via Pix e na placa de QR Code para balcão
+ * (QR Code que o pagador escaneia para pagar a quem cobra).
  */
 import { cpfValido, cnpjValido } from './documento-br';
 
@@ -64,15 +64,31 @@ export function valorBrCode(valor: number | null): string {
   return valor !== null && valor > 0 && valor < 1e10 ? valor.toFixed(2) : '';
 }
 
-export function gerarBrCodeEstatico({ chave, nome, cidade, valor = '', txid = '***' }: {
+/** Texto livre da cobrança (campo 26-02): sem acentos e só com caracteres seguros, mantendo maiúsculas e minúsculas. */
+function normalizarDescricao(texto: string): string {
+  return texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Za-z0-9 .,\-\/]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function gerarBrCodeEstatico({ chave, nome, cidade, valor = '', txid = '***', descricao = '' }: {
   chave: string;
   nome: string;
   cidade: string;
   /** Valor no formato "123.45"; vazio deixa o pagador digitar o valor. */
   valor?: string;
   txid?: string;
+  /** Descrição da cobrança (ex.: "Aula de violão - dezembro"). Muitos apps de banco mostram ao pagador. */
+  descricao?: string;
 }): string {
-  const contaRecebedor = campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', chave.trim()));
+  const base = campo('00', 'br.gov.bcb.pix') + campo('01', chave.trim());
+  // O campo 26 inteiro tem no máximo 99 caracteres: a descrição usa só o espaço que sobra (até 40).
+  const espaco = 99 - base.length - 4;
+  const desc = espaco >= 5 ? normalizarDescricao(descricao).slice(0, Math.min(40, espaco)).trim() : '';
+  const contaRecebedor = campo('26', base + (desc ? campo('02', desc) : ''));
   const semCrc =
     campo('00', '01') + // versão do payload
     contaRecebedor +
