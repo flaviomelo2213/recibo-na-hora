@@ -115,7 +115,7 @@ export default function CalculadoraRT() {
           <span className="mt-1 block text-xs text-stone-500">
             {ano === 2026
               ? 'Em 2026 vale a alíquota de teste de 0,9%.'
-              : '11,3% foi o cálculo do TCU, em análise no Senado até 15/12/2026. Você pode mudar.'}
+              : '10,5% foi a alíquota fixada pelo Senado em 09/12/2026. Você pode mudar para simular.'}
           </span>
         </label>
       </form>

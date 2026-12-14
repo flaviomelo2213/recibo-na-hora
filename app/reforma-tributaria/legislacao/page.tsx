@@ -6,7 +6,7 @@ import { RT_BASE } from '@/_config/reformaTributaria';
 import { RtHero, RtFaq, RtRodape } from '../_components/RtParts';
 
 const URL = `${RT_BASE}/legislacao`;
-const ATUALIZADO_EM = '04/12/2026';
+const ATUALIZADO_EM = '14/12/2026';
 
 export const metadata: Metadata = {
   title: { absolute: 'Leis da Reforma Tributária: LC 214, LC 227, LC 238 e o que está em andamento' },
@@ -57,10 +57,17 @@ const normas: Norma[] = [
     url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm',
     resumo: 'Lei do MEI: limite de R$ 110 mil em 2027 e R$ 140 mil em 2028, até 2 empregados e perdão das dívidas federais do MEI até 13/10/2026.',
     artigos: [
-      { ref: 'Arts. 5º e 6º', texto: 'Remissão (perdão) das dívidas do MEI com a União, com a condição de manter o DAS em dia por 6 meses e pedir a baixa.', pagina: '/reforma-tributaria/mei/perdao-de-dividas' },
-      { ref: 'Art. 9º', texto: 'A PGFN vai regulamentar o perdão por ato próprio.', pagina: '/reforma-tributaria/mei/perdao-de-dividas' },
+      { ref: 'Arts. 5º e 6º', texto: 'Remissão (perdão) das dívidas do INSS do MEI com a União vencidas até 13/10/2026, com a condição de manter o DAS em dia nos 6 meses seguintes.', pagina: '/reforma-tributaria/mei/perdao-de-dividas' },
+      { ref: 'Art. 9º', texto: 'Regulamentação do perdão: feita pela Portaria Conjunta RFB/PGFN nº 740/2026 (veja abaixo).', pagina: '/reforma-tributaria/mei/perdao-de-dividas' },
       { ref: 'Art. 10', texto: 'Efeitos em 1º/01/2027 (perdão e limite de R$ 110 mil) e em 1º/01/2028 (limite de R$ 140 mil).', pagina: '/reforma-tributaria/mei' },
     ],
+  },
+  {
+    nome: 'Portaria Conjunta RFB/PGFN nº 740/2026',
+    data: '22/10/2026',
+    url: 'https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei',
+    resumo: 'Regulamenta o perdão de dívidas do MEI da LC 238/2026: o perdão é automático, sem pedido, e as dívidas são extintas em 1º/01/2027. Para não perder o benefício, o MEI precisa pagar em dia o DAS de janeiro a junho de 2027.',
+    artigos: [{ ref: 'Portaria', texto: 'Perdão automático, condição de pagamento em dia e o caso de quem tem ação na Justiça.', pagina: '/reforma-tributaria/mei/perdao-de-dividas' }],
   },
   {
     nome: 'Decreto nº 13.140/2026',
@@ -77,6 +84,13 @@ const normas: Norma[] = [
     artigos: [{ ref: 'Resoluções', texto: 'Nota fiscal do MEI a partir de 2027 e Simples na transição.', pagina: '/reforma-tributaria/simples-nacional' }],
   },
   {
+    nome: 'Projeto de Resolução do Senado nº 76/2026 (alíquota da CBS)',
+    data: '09/12/2026',
+    url: 'https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027',
+    resumo: 'Fixa a alíquota de referência da CBS de 2027 em 10,5% (o TCU havia calculado 11,3%) e o redutor de 39,7% nas compras do governo. Aprovado pelo Senado em 09/12/2026 e enviado à promulgação.',
+    artigos: [{ ref: 'Resolução', texto: 'Alíquota de referência da CBS em 2027: 10,5%. Com o desconto de 0,1 ponto da lei, a CBS cheia fica em 10,4%.', pagina: '/reforma-tributaria/cbs' }],
+  },
+  {
     nome: 'Medida Provisória nº 1.399/2026',
     data: '2026',
     url: 'https://legis.senado.leg.br/norma/44331919',
@@ -86,17 +100,17 @@ const normas: Norma[] = [
 ];
 
 const emAndamento = [
-  { tema: 'Alíquota de referência da CBS para 2027', situacao: 'O TCU calculou 11,3% em 28/10/2026. O Senado precisa fixar por resolução.', prazo: 'Até 15/12/2026', pagina: '/reforma-tributaria/cbs' },
-  { tema: 'Regulamentação do perdão de dívidas do MEI', situacao: 'Aguardando ato da PGFN (art. 9º da LC 238/2026) dizendo como pedir a baixa.', prazo: 'Sem data', pagina: '/reforma-tributaria/mei/perdao-de-dividas' },
   { tema: 'Implantação gradual do split payment', situacao: 'Depende de ato conjunto da Receita e do Comitê Gestor do IBS (art. 35, § 2º, da LC 214/2025).', prazo: 'Testes previstos para 2027', pagina: '/reforma-tributaria/split-payment' },
   { tema: 'Imposto Seletivo', situacao: 'MP 1.399/2026 em análise no Congresso.', prazo: 'Início previsto em 02/02/2027', pagina: '/reforma-tributaria/imposto-seletivo' },
   { tema: 'Vetos da LC 227/2026', situacao: 'Os vetos à lei do Comitê Gestor ainda podem ser analisados pelo Congresso.', prazo: 'Sem data', pagina: '/reforma-tributaria/ibs' },
 ];
 
 const mudancas = [
+  { data: '09/12/2026', texto: 'Senado fixa a alíquota de referência da CBS de 2027 em 10,5% (PRS 76/2026). Calculadora e páginas atualizadas em 14/12.' },
   { data: '04/12/2026', texto: 'Novas páginas: perdão de dívidas do MEI e créditos de IBS e CBS. Calendário de testes do split payment atualizado.' },
   { data: '30/11/2026', texto: 'Receita abre a primeira versão do cadastro do CNPJ da pessoa física (PFAE).' },
   { data: '28/10/2026', texto: 'TCU calcula a alíquota de referência da CBS de 2027 em 11,3%.' },
+  { data: '22/10/2026', texto: 'Portaria Conjunta RFB/PGFN nº 740/2026 regulamenta o perdão automático das dívidas do MEI.' },
   { data: '21/10/2026', texto: 'Sancionada a LC 238/2026 (MEI) e publicado o Decreto 13.140/2026.' },
   { data: '13/01/2026', texto: 'Sancionada a LC 227/2026, que cria o Comitê Gestor do IBS.' },
 ];

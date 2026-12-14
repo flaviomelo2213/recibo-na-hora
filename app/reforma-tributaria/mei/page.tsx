@@ -6,7 +6,7 @@ import { RT_BASE } from '@/_config/reformaTributaria';
 import { RtHero, RtFaq, RtRodape } from '../_components/RtParts';
 
 const URL = `${RT_BASE}/mei`;
-const ATUALIZADO_EM = '04/12/2026';
+const ATUALIZADO_EM = '14/12/2026';
 
 export const metadata: Metadata = {
   title: { absolute: 'MEI 2027: limite de R$ 110 mil, nota fiscal e DAS na reforma' },
@@ -55,7 +55,7 @@ const faq = [
   },
   {
     q: 'A LC 238/2026 perdoa dívidas do MEI?',
-    a: 'Sim. A lei concede remissão de débitos do MEI com a União relativos ao DAS, constituídos até 13 de outubro de 2026, incluindo juros e multas, com condições: manter o DAS em dia nos 6 meses seguintes e pedir a baixa, desistindo de ações judiciais sobre essas dívidas, se houver. Valores já pagos não são devolvidos. Veja o passo a passo em /reforma-tributaria/mei/perdao-de-dividas.',
+    a: 'Sim. A lei concede remissão de débitos do MEI com a União relativos ao DAS, constituídos até 13 de outubro de 2026, incluindo juros e multas, e o perdão é automático, sem pedido (Portaria Conjunta RFB/PGFN 740/2026). A condição é pagar em dia o DAS de janeiro a junho de 2027; quem discute a dívida na Justiça precisa desistir da ação. Valores já pagos não são devolvidos. Veja o passo a passo em /reforma-tributaria/mei/perdao-de-dividas.',
   },
   {
     q: 'O MEI vai pagar mais imposto com a reforma?',
@@ -116,10 +116,11 @@ export default function Page() {
           <section>
             <h2 className="text-2xl font-bold text-stone-900 mb-3">Perdão de dívidas do DAS</h2>
             <p>
-              A mesma lei concede <strong>remissão</strong> (perdão) dos débitos do MEI com a União relativos ao DAS constituídos
+              A mesma lei concede <strong>remissão</strong> (perdão) dos débitos do MEI com a União relativos ao DAS vencidos
               até <strong>13 de outubro de 2026</strong>, com juros, multas e encargos, inclusive os inscritos em dívida ativa ou
-              parcelados. Para manter o benefício, o MEI precisa ficar em dia com o DAS nos 6 meses seguintes e pedir a baixa
-              (com desistência de ações judiciais, se houver). O que já foi pago não é devolvido.
+              parcelados. O perdão é <strong>automático</strong>, sem pedido, pela Portaria Conjunta RFB/PGFN nº 740/2026. Para manter o
+              benefício, o MEI precisa pagar em dia o DAS de janeiro a junho de 2027 (quem tem ação na Justiça sobre a dívida
+              precisa desistir dela). O que já foi pago não é devolvido.
             </p>
             <p className="mt-3">
               Veja o passo a passo completo em{' '}

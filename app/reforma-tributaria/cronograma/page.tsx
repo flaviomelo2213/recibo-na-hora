@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import AdSlot from '@/components/ads/AdSlot';
 import { ADSENSE_SLOTS } from '@/_config/adsense';
-import { RT_BASE } from '@/_config/reformaTributaria';
+import { RT_BASE, CBS_ATUALIZADO_EM } from '@/_config/reformaTributaria';
 import { RtHero, RtFaq, RtRodape } from '../_components/RtParts';
 
 const URL = `${RT_BASE}/cronograma`;
@@ -20,7 +20,7 @@ const anos = [
     itens: [
       'CBS de 0,9% e IBS de 0,1% passam a aparecer na nota fiscal.',
       'Os valores são compensados com PIS e Cofins: serve para ajustar os sistemas.',
-      'Até 15/12, o Senado fixa a alíquota de referência da CBS de 2027. O TCU calculou 11,3%.',
+      'Em 09/12, o Senado fixou a alíquota de referência da CBS de 2027 em 10,5% (o TCU havia calculado 11,3%).',
     ],
   },
   {
@@ -28,7 +28,7 @@ const anos = [
     titulo: 'CBS de verdade',
     itens: [
       'A CBS passa a ser cobrada e PIS e Cofins são extintos.',
-      'A CBS usa a alíquota de referência menos 0,1 ponto percentual (vale também em 2028).',
+      'A CBS usa a alíquota de referência menos 0,1 ponto percentual (vale também em 2028): 10,5% − 0,1 = 10,4%.',
       'O IBS segue em teste: 0,05% estadual + 0,05% municipal.',
       'Imposto Seletivo previsto para começar em 2 de fevereiro, pela MP 1.399/2026, que ainda depende do Congresso.',
     ],
@@ -66,6 +66,7 @@ export default function Page() {
       <div className="mx-auto max-w-3xl px-4 sm:px-6 py-10">
         <RtHero
           crumb="Cronograma"
+          atualizadoEm={CBS_ATUALIZADO_EM}
           titulo="Cronograma da Reforma Tributária: o que muda de 2026 a 2033"
           intro="A reforma não acontece de uma vez. Veja, ano a ano, quando cada tributo começa, diminui ou acaba."
         />
