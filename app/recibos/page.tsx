@@ -181,7 +181,7 @@ export default function RecibosPillarPage() {
             </Link>
 
             <Link
-              href="/ferramentas/recibo-pix"
+              href="/ferramentas/cobranca-pix"
               className="group block bg-white p-6 rounded-lg border border-slate-200 hover:border-blue-500 hover:shadow-lg transition-all duration-300"
             >
               <h3 className="font-bold text-xl text-slate-800 group-hover:text-blue-600">

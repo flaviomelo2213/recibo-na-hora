@@ -52,7 +52,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolPages: MetadataRoute.Sitemap = [
     '/ferramentas/recibo-simples',
-    '/ferramentas/recibo-pix',
+    '/ferramentas/cobranca-pix',
+    '/ferramentas/qr-code-pix-balcao',
     '/verificar-recibo',
     '/ferramentas/imobiliario',
     '/ferramentas/recibo-rpa',

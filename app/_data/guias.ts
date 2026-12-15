@@ -225,7 +225,7 @@ const guias: Guia[] = [
       { q: 'E se o PIX cair na conta errada?', a: 'Quem prova que você pagou é o comprovante emitido pelo seu banco; o recibo só explica a que o pagamento se refere. Se o Pix foi para a pessoa errada por golpe ou fraude, peça ao seu banco a abertura do MED (Mecanismo Especial de Devolução). Se foi só um erro de digitação, fale com o banco e com quem recebeu, porque o MED não se aplica. Para evitar o problema, confira na tela do banco o nome de quem recebe antes de confirmar.' },
     ],
     relatedLinks: [
-      { href: '/ferramentas/recibo-pix', label: 'Gerar Recibo de PIX' },
+      { href: '/ferramentas/cobranca-pix', label: 'Gerar cobrança via Pix' },
       { href: '/guias/recibo-tem-valor-legal', label: 'Recibo tem valor legal?' },
     ],
   },
@@ -347,7 +347,7 @@ const guias: Guia[] = [
       { q: 'Um recibo de Pix pode ser usado como prova de pagamento?', a: 'Sozinho, não. O recibo explica a que o pagamento se refere, mas só tem validade junto com o comprovante da transação emitido pelo banco. Quem prova a transferência é o comprovante, e quem prova que o dinheiro chegou é o extrato de quem recebeu.' },
     ],
     relatedLinks: [
-      { href: '/ferramentas/recibo-pix', label: 'Recibo de recebimento via Pix' },
+      { href: '/ferramentas/cobranca-pix', label: 'Gerador de cobrança via Pix' },
       { href: '/guias/golpe-do-pix-agendado', label: 'Golpe do Pix agendado: o comprovante que é cancelado depois' },
       { href: '/guias/recibo-pix-como-funciona', label: 'Recibo de Pix: quando emitir e como funciona' },
       { href: '/guias/comprovante-pix-falso-e-crime', label: 'Gerar Pix falso é crime: o que diz a lei' },
@@ -420,7 +420,7 @@ const guias: Guia[] = [
     relatedLinks: [
       { href: '/guias/como-saber-se-comprovante-pix-e-falso', label: 'Pix falso: como saber se o comprovante é verdadeiro' },
       { href: '/guias/como-conferir-recebedor-antes-de-pagar-pix', label: 'Como conferir quem vai receber antes de pagar um Pix' },
-      { href: '/ferramentas/recibo-pix', label: 'Recibo de recebimento via Pix' },
+      { href: '/ferramentas/cobranca-pix', label: 'Gerador de cobrança via Pix' },
     ],
   },
   {
@@ -482,7 +482,7 @@ const guias: Guia[] = [
       { q: 'O QR Code do recibo do ReciboNaHora é seguro?', a: 'Ele é um QR Code Pix estático com a chave e o valor que o próprio recebedor informou. Antes de confirmar, o seu banco mostra o nome de quem recebe para você conferir. O recibo só vale junto com o comprovante da transação.' },
     ],
     relatedLinks: [
-      { href: '/ferramentas/recibo-pix', label: 'Recibo de recebimento via Pix' },
+      { href: '/ferramentas/cobranca-pix', label: 'Gerador de cobrança via Pix' },
       { href: '/guias/comprovante-pix-falso-e-crime', label: 'Gerar Pix falso é crime: o que diz a lei' },
       { href: '/guias/como-saber-se-comprovante-pix-e-falso', label: 'Pix falso: como saber se o comprovante é verdadeiro' },
     ],
@@ -541,7 +541,7 @@ const guias: Guia[] = [
     relatedLinks: [
       { href: '/guias/como-saber-se-comprovante-pix-e-falso', label: 'Pix falso: como saber se o comprovante é verdadeiro' },
       { href: '/guias/comprovante-pix-falso-e-crime', label: 'Gerar Pix falso é crime: o que diz a lei' },
-      { href: '/ferramentas/recibo-pix', label: 'Recibo de recebimento via Pix' },
+      { href: '/ferramentas/cobranca-pix', label: 'Gerador de cobrança via Pix' },
     ],
   },
   {

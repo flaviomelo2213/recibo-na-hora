@@ -83,7 +83,7 @@ export default function VerificarReciboPage() {
               <li><a href="/guias/como-saber-se-comprovante-pix-e-falso" className="font-semibold underline">Pix falso: como saber se o comprovante é verdadeiro</a></li>
               <li><a href="/guias/golpe-do-pix-agendado" className="font-semibold underline">Golpe do Pix agendado: o comprovante que é cancelado depois</a></li>
               <li><a href="/guias/como-conferir-recebedor-antes-de-pagar-pix" className="font-semibold underline">Como conferir quem vai receber antes de pagar um Pix</a></li>
-              <li><a href="/ferramentas/recibo-pix" className="font-semibold underline">Recibo de recebimento via Pix</a></li>
+              <li><a href="/ferramentas/cobranca-pix" className="font-semibold underline">Gerador de cobrança via Pix</a></li>
             </ul>
           </section>
         </article>

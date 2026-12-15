@@ -39,7 +39,7 @@ export default function Header() {
                 <div className="py-2">
                   <a href="/recibos" className="block px-3 py-2 rounded-xl hover:bg-amber-50 transition">Ver Todos os Recibos</a>
                   <a href="/ferramentas/recibo-simples" className="block px-3 py-2 rounded-xl hover:bg-amber-50 transition">Recibo Simples</a>
-                  <a href="/ferramentas/recibo-pix" className="block px-3 py-2 rounded-xl hover:bg-amber-50 transition">Recibo com PIX</a>
+                  <a href="/ferramentas/cobranca-pix" className="block px-3 py-2 rounded-xl hover:bg-amber-50 transition">Cobrança via Pix</a>
                   <a href="/ferramentas/imobiliario" className="block px-3 py-2 rounded-xl hover:bg-amber-50 transition">Recibo de Aluguel</a>
                 </div>
               </div>

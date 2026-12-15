@@ -7,7 +7,7 @@ export interface RelatedLink {
 }
 
 const DEFAULT_LINKS: RelatedLink[] = [
-  { href: '/ferramentas/recibo-pix', label: 'Recibo PIX' },
+  { href: '/ferramentas/cobranca-pix', label: 'Cobrança via Pix' },
   { href: '/ferramentas/recibo-simples', label: 'Recibo Simples' },
   { href: '/ferramentas/imobiliario', label: 'Recibo de Aluguel' },
   { href: '/ferramentas/orcamento', label: 'Orçamento' },

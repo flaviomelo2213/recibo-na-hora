@@ -7,68 +7,70 @@ import Breadcrumb from "../../components/Breadcrumb";
 import EditorialTrustBox from "../../components/EditorialTrustBox";
 import RelatedDocuments from "../../components/RelatedDocuments";
 
+const URL = "https://www.recibonahora.com.br/ferramentas/cobranca-pix";
+
 export const metadata: Metadata = {
-  title: { absolute: "Recibo de Recebimento via Pix Grátis em PDF | ReciboNaHora" },
+  title: { absolute: "Gerador de Cobrança via Pix: gere seu QR Code em segundos | ReciboNaHora" },
   description:
-    "Recibo de recebimento via Pix para quem vai receber: PDF com QR Code para pagar, valor por extenso e motivo. Grátis e sem cadastro. Só vale junto com o comprovante do banco.",
+    "Gere a cobrança via Pix com QR Code, valor e descrição do que está sendo cobrado. Baixe em PDF ou envie pelo WhatsApp com o Pix Copia e Cola. Grátis e sem cadastro.",
   keywords: [
-    "recibo pix",
-    "recibo de recebimento pix",
-    "recibo de pagamento via pix",
-    "recibo pix pdf",
+    "cobrança pix",
+    "gerador de cobrança pix",
+    "qr code pix com valor",
+    "cobrar por pix",
+    "pix copia e cola",
+    "cobrança pix whatsapp",
   ],
-  alternates: {
-    canonical: "https://www.recibonahora.com.br/ferramentas/recibo-pix",
-  },
+  alternates: { canonical: URL },
   openGraph: {
-    title: "Recibo de Recebimento via Pix Grátis em PDF | ReciboNaHora",
+    title: "Gerador de Cobrança via Pix: gere seu QR Code em segundos",
     description:
-      "Recibo de recebimento via Pix com QR Code para pagar, valor por extenso e motivo. Só vale junto com o comprovante do banco.",
-    url: "https://www.recibonahora.com.br/ferramentas/recibo-pix",
+      "QR Code Pix com valor e descrição, em PDF ou pelo WhatsApp. Grátis e sem cadastro.",
+    url: URL,
     images: [{ url: "https://www.recibonahora.com.br/opengraph-image", width: 1200, height: 630, alt: "ReciboNaHora - Gerador gratuito de recibos e documentos" }],
   },
 };
 
 const faqItems = [
   {
-    question: "O recibo de recebimento via Pix é grátis?",
-    answer: "Sim. É grátis, sem cadastro e sem limite. O recibo é um documento emitido por quem vai receber o Pix, com os dados das duas partes, o valor por extenso, o motivo e um QR Code para pagar. O PDF é montado no seu próprio aparelho."
+    question: "Como gerar uma cobrança via Pix?",
+    answer: "Preencha seu nome, a sua chave Pix, o valor e a que se refere a cobrança. A ferramenta gera na hora o QR Code e o Pix Copia e Cola. Depois é só baixar o PDF ou tocar em \"Enviar no WhatsApp\": a mensagem já vai com o valor, a descrição e o código para pagar."
   },
   {
-    question: "Esta ferramenta cria comprovante de Pix do banco?",
-    answer: "Não, e nenhum site pode fazer isso de forma legítima. O comprovante da transferência só é emitido pelo aplicativo do banco de quem pagou. Esta ferramenta cria o recibo emitido por quem recebe, que explica o pagamento e só vale junto com o comprovante do banco. Cada PDF sai com marca d'água, código e data e hora em que foi gerado."
+    question: "A descrição da cobrança aparece para quem paga?",
+    answer: "Ela vai no PDF e também dentro do QR Code, no campo de informação adicional previsto no padrão Pix do Banco Central. Muitos aplicativos de banco mostram esse texto antes de confirmar o pagamento, mas isso depende do banco de quem paga. No QR Code a descrição sai sem acentos e com até 40 caracteres."
   },
   {
-    question: "Qual é a diferença entre o recibo e o comprovante do Pix?",
-    answer: "O comprovante é emitido pelo aplicativo do banco e mostra que a transferência foi feita. O recibo é emitido por quem vai receber: diz quem paga, quanto e por qual motivo, e traz o QR Code para pagar. O recibo só tem validade junto com o comprovante da transação, e somente o banco emite esse comprovante."
+    question: "Preciso informar o nome de quem vai pagar?",
+    answer: "Não. O nome do cliente é opcional. Se você preencher, ele aparece no PDF e na mensagem do WhatsApp."
   },
   {
-    question: "O recibo vale sem o comprovante do banco?",
-    answer: "Não. O recibo é um pedido de pagamento com os dados de quem recebe. O pagamento só se confirma pelo comprovante da transação emitido pelo banco e pelo valor no extrato de quem recebeu. Guarde os dois juntos: o recibo explica o pagamento e o comprovante prova a transferência."
+    question: "O QR Code da cobrança faz pagamento de verdade?",
+    answer: "Sim. É um QR Code Pix estático, no padrão do Banco Central, com a sua chave e o valor. Antes de confirmar, o aplicativo do banco de quem paga mostra o nome de quem vai receber e o valor: por isso use sempre uma chave Pix sua, no mesmo nome informado na cobrança."
   },
   {
-    question: "Quem deve emitir o recibo de recebimento via Pix?",
-    answer: "Quem vai receber o valor. Ele preenche os próprios dados e a chave Pix, envia o documento ao pagador e assina. Quem paga usa o QR Code ou o Pix Copia e Cola, confere no aplicativo do banco o nome e o valor, e guarda o recibo junto com o comprovante do banco."
+    question: "A cobrança serve como comprovante de pagamento?",
+    answer: "Não. Ela é um pedido de pagamento. Só o comprovante emitido pelo banco e o valor no extrato de quem cobra confirmam que o Pix foi feito. Por isso todo PDF sai com a marca d'água \"Não é comprovante bancário\", um código próprio e a data e a hora em que foi gerado."
   },
   {
-    question: "O QR Code do recibo faz pagamento?",
-    answer: "Sim. É um QR Code Pix estático, no padrão do Banco Central, com a chave e o valor informados por quem emitiu o recibo. Antes de confirmar o pagamento, o aplicativo do banco mostra o nome de quem vai receber e o valor: confira se são os mesmos do documento. O QR Code não prova que o pagamento aconteceu; para isso vale o comprovante do banco."
+    question: "Quero deixar um QR Code fixo no balcão da minha loja. Uso esta ferramenta?",
+    answer: "Para o caixa da loja, use o QR Code Pix para Balcão: ele gera uma placa para imprimir com o nome da empresa, a chave Pix e o QR Code, sem valor fixo, para o cliente digitar o valor da compra."
   },
   {
-    question: "Usar comprovante ou recibo Pix falso é crime?",
-    answer: "Sim. Usar um documento para convencer alguém de que um pagamento aconteceu sem que ele tenha acontecido pode configurar estelionato (art. 171 do Código Penal), além de falsidade documental. Por isso este recibo não serve como prova de pagamento: ele só vale com o comprovante da transação emitido pelo banco."
+    question: "Usar comprovante de Pix falso é crime?",
+    answer: "Sim. Usar um documento para convencer alguém de que um pagamento aconteceu sem que ele tenha acontecido pode configurar estelionato (art. 171 do Código Penal), além de falsidade documental. Esta ferramenta só cria cobranças: ela não gera comprovante de pagamento."
   },
   {
     question: "Os dados que eu preencho ficam guardados no site?",
-    answer: "Não. Nesta ferramenta, o recibo é montado no seu navegador: os nomes, documentos, chave Pix e valores digitados não são enviados nem armazenados pelo ReciboNaHora. O PDF é gerado no seu próprio aparelho."
+    answer: "Não. A cobrança é montada no seu navegador: nomes, documentos, chave Pix e valores digitados não são enviados nem armazenados pelo ReciboNaHora. O PDF é gerado no seu próprio aparelho."
   },
   {
     question: "Este site tem ligação com o Banco Central ou com algum banco?",
-    answer: "Não. O ReciboNaHora é uma plataforma independente. O Pix é um meio de pagamento criado pelo Banco Central, e esta ferramenta apenas ajuda quem vai receber um Pix a pedir o pagamento e registrar o motivo por escrito."
+    answer: "Não. O ReciboNaHora é uma plataforma independente. O Pix é um meio de pagamento criado pelo Banco Central, e esta ferramenta apenas monta a cobrança com a sua chave no padrão oficial do QR Code Pix."
   }
 ];
 
-export default function ReciboPixPage() {
+export default function CobrancaPixPage() {
   return (
     <main className="page-shell bg-slate-50 py-12">
       <div className="container mx-auto px-4 max-w-7xl">
@@ -78,7 +80,7 @@ export default function ReciboPixPage() {
         items={[
           { label: "Início", href: "/" },
           { label: "Ferramentas", href: "/ferramentas" },
-          { label: "Recibo de recebimento via Pix" },
+          { label: "Cobrança via Pix" },
         ]}
       />
 
@@ -87,11 +89,16 @@ export default function ReciboPixPage() {
           Grátis e sem cadastro
         </span>
         <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">
-          Recibo de Recebimento via Pix
+          Gerador de Cobrança via Pix
         </h1>
         <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-          Preencha seus dados e a sua chave Pix, envie o PDF a quem vai pagar e receba pelo QR Code.
-          <strong className="block mt-2 text-slate-800">O recibo só tem validade junto com o comprovante da transação emitido pelo banco.</strong>
+          Gere seu QR Code Pix em segundos, com valor e descrição do que está sendo cobrado. Baixe em PDF ou envie
+          pelo WhatsApp com o Pix Copia e Cola.
+          <strong className="block mt-2 text-slate-800">Cobrança não é comprovante: o pagamento só se confirma no extrato do banco.</strong>
+        </p>
+        <p className="mt-3 text-sm text-slate-600">
+          Tem loja ou atende no balcão?{' '}
+          <a href="/ferramentas/qr-code-pix-balcao" className="font-semibold text-amber-700 underline">Faça a placa de QR Code Pix para imprimir →</a>
         </p>
       </div>
 
@@ -102,33 +109,32 @@ export default function ReciboPixPage() {
 
       <div className="max-w-3xl mx-auto mb-16 space-y-8 text-slate-700">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 mb-3">Como funciona o recibo de recebimento via Pix</h2>
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">Como funciona a cobrança via Pix</h2>
           <p className="leading-relaxed">
-            O recibo é o documento emitido por quem recebe um pagamento. Esta ferramenta cria esse recibo
-            em PDF, de graça: você informa quem paga, o valor e o motivo, e o recibo já sai com o valor por extenso e um
-            QR Code Pix para pagar na sua chave. É o documento que prestadores de serviço, autônomos, locadores e quem
-            vende algo usam para registrar por escrito a que se refere cada Pix recebido.
+            Você informa a sua chave Pix, o valor e a que se refere a cobrança. A ferramenta monta o QR Code no padrão
+            do Banco Central, com o valor já preenchido, e o Pix Copia e Cola. Quem paga só precisa escanear ou colar o
+            código no aplicativo do banco. É o jeito mais rápido para prestadores de serviço, autônomos, professores,
+            locadores e quem vende pelo WhatsApp cobrarem sem digitar a chave e o valor toda vez.
           </p>
           <p className="leading-relaxed mt-3">
-            Para proteger você e quem paga, todo PDF sai com marca d&apos;água &quot;Não é comprovante bancário&quot;,
-            um código próprio, a data e a hora em que foi gerado e o aviso para conferir o valor no extrato. Essas
-            informações fazem parte do documento e não podem ser removidas.
+            A descrição (por exemplo, &quot;Aula de violão - dezembro&quot;) vai no PDF e dentro do próprio QR Code. Para
+            proteger você e quem paga, todo PDF sai com marca d&apos;água &quot;Não é comprovante bancário&quot;, um
+            código próprio, a data e a hora em que foi gerado e o aviso para conferir o valor no extrato.
           </p>
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 mb-3">O que é o recibo de recebimento via Pix?</h2>
-          <p className="leading-relaxed">
-            É um pedido de pagamento emitido por quem vai receber. Ele registra quem paga, o valor (em números e
-            por extenso), o motivo do pagamento, como um serviço, um aluguel ou uma venda, e traz um QR Code Pix
-            para pagar. O comprovante do banco mostra que a transferência foi feita; o recibo explica a que ela se
-            refere. Juntos, servem como quitação. Sem o comprovante do banco, o recibo não vale.
-          </p>
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">Três jeitos de enviar a cobrança</h2>
+          <ul className="list-disc pl-6 space-y-1.5">
+            <li><strong>WhatsApp:</strong> o botão abre a conversa com a mensagem pronta (valor, descrição e Pix Copia e Cola).</li>
+            <li><strong>PDF:</strong> baixe e envie por e-mail ou imprima, com o QR Code e o valor por extenso.</li>
+            <li><strong>Código:</strong> copie o Pix Copia e Cola e cole onde quiser, como no chat de uma loja virtual.</li>
+          </ul>
         </div>
         <div className="rounded-xl border border-slate-300 bg-white p-5">
-          <h2 className="text-2xl font-bold text-slate-900 mb-3">Recibo não é comprovante bancário</h2>
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">Cobrança não é comprovante bancário</h2>
           <p className="leading-relaxed">
-            Somente o aplicativo ou o internet banking da instituição emite o comprovante oficial de um Pix. Este
-            recibo é preenchido por quem vai receber e não confirma, sozinho, que o dinheiro entrou na conta. Para ter
+            Somente o aplicativo ou o internet banking da instituição emite o comprovante oficial de um Pix. A
+            cobrança é preenchida por quem vai receber e não confirma que o dinheiro entrou na conta. Para ter
             certeza de que um Pix caiu, confira o extrato no aplicativo do seu banco, e não uma imagem enviada por
             mensagem.
           </p>
@@ -152,28 +158,29 @@ export default function ReciboPixPage() {
           <h2 className="text-2xl font-bold text-slate-900 mb-3">Quando usar</h2>
           <ul className="list-disc pl-6 space-y-1.5">
             <li>Você prestou um serviço (diarista, aulas, consertos, freelas) e quer cobrar por Pix;</li>
-            <li>Você vai receber aluguel ou uma parcela de um acordo entre pessoas físicas;</li>
-            <li>Você vendeu um item usado ou um produto artesanal e quer enviar os dados para pagamento;</li>
-            <li>Quem vai pagar pediu um documento que descreva o motivo do pagamento.</li>
+            <li>Você vai receber aluguel, mensalidade ou uma parcela de um acordo;</li>
+            <li>Você vende pelo WhatsApp ou pelo Instagram e quer mandar o valor certo para o cliente pagar;</li>
+            <li>Quem vai pagar pediu um documento que descreva a cobrança.</li>
           </ul>
         </div>
         <div>
           <h2 className="text-2xl font-bold text-slate-900 mb-3">Quando não usar</h2>
           <p className="leading-relaxed">
-            Nunca use o recibo para convencer alguém de que um pagamento aconteceu, nem coloque uma chave Pix que
+            Nunca use a cobrança para convencer alguém de que um pagamento aconteceu, nem coloque uma chave Pix que
             não é sua: isso é proibido pelos <a href="/termos-uso" className="underline">Termos de Uso</a> e
-            pode configurar crime. O recibo também não substitui a Nota Fiscal quando a operação exige emissão
-            fiscal. Em negócios de valor alto ou com obrigações futuras, prefira também um contrato por escrito.
+            pode configurar crime. A cobrança também não substitui a Nota Fiscal quando a operação exige emissão
+            fiscal. Depois que o Pix cair, se o cliente pedir quitação por escrito, use o{' '}
+            <a href="/ferramentas/recibo-simples" className="underline">recibo simples</a>.
           </p>
         </div>
         <div>
           <h2 className="text-2xl font-bold text-slate-900 mb-3">Como preencher</h2>
           <ol className="list-decimal pl-6 space-y-1.5">
-            <li>Preencha seus dados e a sua chave Pix (quem recebe) e os de quem vai pagar. CPF e CNPJ são opcionais, mas a ferramenta avisa se os números não conferem;</li>
-            <li>Descreva o motivo de forma específica (ex.: &quot;manutenção elétrica realizada em 10/03&quot;);</li>
-            <li>Confira o valor por extenso, baixe o PDF, assine e envie a quem vai pagar;</li>
+            <li>Preencha seu nome e a sua chave Pix. O nome do cliente e os CPFs/CNPJs são opcionais, mas a ferramenta avisa se os números não conferem;</li>
+            <li>Descreva a cobrança de forma específica (ex.: &quot;manutenção elétrica 10/03&quot;);</li>
+            <li>Confira o valor e envie pelo WhatsApp, copie o código ou baixe o PDF;</li>
             <li>Quem paga escaneia o QR Code e confere no aplicativo do banco o nome e o valor antes de confirmar;</li>
-            <li>Confira no extrato do seu banco que o Pix entrou e guarde o recibo junto com o comprovante da transação.</li>
+            <li>Confira no extrato do seu banco que o Pix entrou antes de entregar o produto ou o serviço.</li>
           </ol>
         </div>
         <div>
@@ -182,7 +189,7 @@ export default function ReciboPixPage() {
             <li>Dar o pagamento por feito sem conferir no extrato que o Pix caiu;</li>
             <li>Descrever o motivo de forma vaga demais (ex.: &quot;serviço&quot;), o que dificulta comprovar depois;</li>
             <li>Pagar pelo QR Code sem conferir no aplicativo do banco o nome de quem recebe e o valor;</li>
-            <li>Tratar o recibo como substituto do comprovante do banco ou da Nota Fiscal.</li>
+            <li>Tratar a cobrança como substituto do comprovante do banco ou da Nota Fiscal.</li>
           </ul>
         </div>
       </div>
@@ -202,6 +209,14 @@ export default function ReciboPixPage() {
           <div className="bg-white p-6 rounded-xl shadow-md border border-slate-200">
             <h4 className="font-bold text-slate-800 mb-4 border-b border-slate-200 pb-3">Outras Ferramentas Úteis</h4>
             <ul className="space-y-3 text-sm">
+              <li>
+                <a href="/ferramentas/qr-code-pix-balcao" className="flex items-center gap-3 text-slate-600 hover:text-amber-600 group">
+                  <span className="w-9 h-9 bg-slate-100 rounded-lg flex items-center justify-center group-hover:bg-amber-100 text-amber-600/80 group-hover:text-amber-700 transition-all">
+                    <i className="fa-solid fa-qrcode"></i>
+                  </span>
+                  QR Code Pix para Balcão
+                </a>
+              </li>
               <li>
                 <a href="/ferramentas/recibo-simples" className="flex items-center gap-3 text-slate-600 hover:text-amber-600 group">
                   <span className="w-9 h-9 bg-slate-100 rounded-lg flex items-center justify-center group-hover:bg-amber-100 text-amber-600/80 group-hover:text-amber-700 transition-all">

@@ -6,8 +6,8 @@ export interface Dica {
 }
 
 const DICAS: [prefixo: string, dica: Dica][] = [
-  ['/ferramentas/recibo-pix', {
-    texto: 'Guarde este recibo junto com o comprovante do seu banco: o recibo explica o pagamento e o comprovante prova a transferência.',
+  ['/ferramentas/cobranca-pix', {
+    texto: 'Cobrança enviada? Só entregue o produto ou serviço quando o Pix aparecer no extrato da sua conta.',
     href: '/guias/como-saber-se-comprovante-pix-e-falso',
     link: 'Como saber se um comprovante Pix é falso',
   }],

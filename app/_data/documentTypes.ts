@@ -12,7 +12,7 @@ export const DOCUMENT_TYPES: DocumentType[] = [
   { slug: 'recibo-autonomo',            label: 'Recibo de Autônomo (RPA)',         category: 'recibo',      toolHref: '/ferramentas/recibo-rpa' },
   { slug: 'recibo-prestacao-servico',   label: 'Recibo de Prestação de Serviço',  category: 'recibo',      toolHref: '/ferramentas/recibo-simples' },
   { slug: 'recibo-pagamento',           label: 'Recibo de Pagamento',             category: 'recibo',      toolHref: '/ferramentas/recibo-simples' },
-  { slug: 'recibo-pix',                 label: 'Recibo de Pagamento via PIX',     category: 'recibo',      toolHref: '/ferramentas/recibo-pix' },
+  { slug: 'recibo-pix',                 label: 'Recibo de Pagamento via PIX',     category: 'recibo',      toolHref: '/ferramentas/cobranca-pix' },
   { slug: 'recibo-salario',             label: 'Recibo de Salário',               category: 'recibo',      toolHref: '/ferramentas/recibo-simples' },
   { slug: 'recibo-sinal',               label: 'Recibo de Sinal / Arras',         category: 'recibo',      toolHref: '/ferramentas/recibo-simples' },
   { slug: 'recibo-honorarios',          label: 'Recibo de Honorários',            category: 'recibo',      toolHref: '/ferramentas/recibo-simples' },
