@@ -1,12 +1,15 @@
 // Reforma Tributária — fonte única de alíquotas e datas da pasta /reforma-tributaria.
-// Regra: nada de número inventado. Atualizar no mesmo dia em que o Senado
-// publicar a resolução da alíquota de referência da CBS (prazo: 15/12/2026).
+// Regra: nada de número inventado. A alíquota de referência da CBS de 2027 foi
+// fixada pelo Senado em 09/12/2026 (PRS 76/2026): 10,5%. Recalculada todo ano.
 
 export const RT_ATUALIZADO_EM = '21/11/2026';
 export const RT_BASE = 'https://www.recibonahora.com.br/reforma-tributaria';
 
-/** Alíquota de referência da CBS para 2027 calculada pelo TCU (28/10/2026), em análise no Senado. */
-export const CBS_REFERENCIA_PADRAO = 11.3;
+/** Alíquota de referência da CBS para 2027 fixada pelo Senado em 09/12/2026 (PRS 76/2026). O TCU havia calculado 11,3%. */
+export const CBS_REFERENCIA_PADRAO = 10.5;
+
+/** Data em que a alíquota de referência da CBS de 2027 foi atualizada nas páginas. */
+export const CBS_ATUALIZADO_EM = '14/12/2026';
 
 /** LC 214/2025: em 2027 e 2028 a CBS é a referência menos 0,1 ponto percentual. */
 export const CBS_REDUCAO_2027 = 0.1;
@@ -103,13 +106,14 @@ export const FONTES_OFICIAIS = [
   { nome: 'Lei Complementar nº 214/2025 (Planalto)', url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm' },
   { nome: 'Medida Provisória nº 1.399/2026 (Senado)', url: 'https://legis.senado.leg.br/norma/44331919' },
   { nome: 'Receita Federal: código aberto da calculadora oficial (GitHub)', url: 'https://github.com/ReceitaFederal/calculadora-rtc-regime-regular' },
+  { nome: 'Agência Senado: Senado fixa em 10,5% a alíquota de referência da CBS para 2027 (09/12/2026)', url: 'https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027' },
   { nome: 'TCU: Painel da Reforma Tributária (cronograma)', url: 'https://sites.tcu.gov.br/recursos/reforma-tributaria/Painel%20da%20Reforma%20Tribut%C3%A1ria_Cronograma_v5.pdf' },
 ];
 
 export const PAGINAS_RT = [
   { href: '/reforma-tributaria/calculadora', titulo: 'Calculadora da Reforma Tributária', resumo: 'Calcule CBS e IBS sobre um valor em 2026 e 2027, com a memória de cálculo.' },
   { href: '/reforma-tributaria/cronograma', titulo: 'Cronograma 2026 a 2033', resumo: 'O que muda em cada ano, do teste de 2026 ao fim do ICMS e do ISS.' },
-  { href: '/reforma-tributaria/cbs', titulo: 'O que é CBS e qual a alíquota em 2027', resumo: 'A contribuição federal que substitui PIS e Cofins, e os 11,3% em análise no Senado.' },
+  { href: '/reforma-tributaria/cbs', titulo: 'O que é CBS e qual a alíquota em 2027', resumo: 'A contribuição federal que substitui PIS e Cofins, e a alíquota de 10,5% fixada pelo Senado para 2027.' },
   { href: '/reforma-tributaria/simples-nacional', titulo: 'Reforma Tributária no Simples Nacional', resumo: 'Simples puro ou híbrido: como fica o DAS e quando vale pagar CBS e IBS por fora.' },
   { href: '/reforma-tributaria/mei', titulo: 'Reforma Tributária para MEI', resumo: 'Novo limite de R$ 110 mil em 2027, quando a DASN-Simei substitui a nota para pessoa física, o DAS e o nanoempreendedor.' },
   { href: '/reforma-tributaria/aluguel', titulo: 'Reforma Tributária no aluguel', resumo: 'Quem paga IBS e CBS sobre aluguel, o CNPJ obrigatório em 2027, a redução de 70% e o redutor de R$ 600.' },
@@ -117,7 +121,7 @@ export const PAGINAS_RT = [
   { href: '/reforma-tributaria/ibs', titulo: 'O que é IBS', resumo: 'O imposto de estados e municípios que substitui ICMS e ISS até 2033, cobrado no destino.' },
   { href: '/reforma-tributaria/imposto-seletivo', titulo: 'Imposto Seletivo 2027', resumo: 'Quais produtos pagam o "imposto do pecado" a partir de fevereiro de 2027 e com quais alíquotas.' },
   { href: '/reforma-tributaria/creditos-ibs-cbs', titulo: 'Créditos de IBS e CBS', resumo: 'Quando a empresa desconta o imposto das compras, a ordem de compensação e os prazos de ressarcimento.' },
-  { href: '/reforma-tributaria/mei/perdao-de-dividas', titulo: 'Perdão de dívidas do MEI', resumo: 'Quem tem direito ao perdão da LC 238/2026, o que fica de fora e o que fazer para não perder o benefício.' },
+  { href: '/reforma-tributaria/mei/perdao-de-dividas', titulo: 'Perdão de dívidas do MEI', resumo: 'Perdão automático das dívidas do INSS do MEI (LC 238/2026 e Portaria 740/2026): quem tem direito e como não perder.' },
   { href: '/reforma-tributaria/legislacao', titulo: 'Leis da Reforma Tributária', resumo: 'EC 132, LC 214, LC 227, LC 238 e o que ainda está em andamento, com link para o texto oficial.' },
   { href: '/reforma-tributaria/split-payment', titulo: 'Split payment', resumo: 'O imposto separado na hora do pagamento: quando começa e o que muda para quem vende.' },
 ];

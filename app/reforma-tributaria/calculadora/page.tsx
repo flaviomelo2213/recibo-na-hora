@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import AdSlot from '@/components/ads/AdSlot';
 import { ADSENSE_SLOTS } from '@/_config/adsense';
-import { RT_BASE } from '@/_config/reformaTributaria';
+import { RT_BASE, CBS_ATUALIZADO_EM } from '@/_config/reformaTributaria';
 import { RtHero, RtFaq, RtRodape } from '../_components/RtParts';
 import CalculadoraRT from './CalculadoraRT';
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const faq = [
   { q: 'A CBS já é cobrada?', a: 'Em 2026 a CBS de 0,9% e o IBS de 0,1% são um teste: aparecem na nota fiscal e são compensados com PIS e Cofins. A cobrança de verdade da CBS começa em 2027, quando PIS e Cofins deixam de existir.' },
-  { q: 'Qual alíquota de CBS a calculadora usa em 2027?', a: 'Ela já vem com 11,3%, a alíquota de referência calculada pelo TCU. O Senado tem até 15/12/2026 para fixar o número; se não votar, vale o cálculo do TCU. Em 2027 a lei aplica essa referência menos 0,1 ponto percentual.' },
+  { q: 'Qual alíquota de CBS a calculadora usa em 2027?', a: 'Ela já vem com 10,5%, a alíquota de referência fixada pelo Senado em 09/12/2026 (o TCU havia calculado 11,3%). Em 2027 a lei aplica essa referência menos 0,1 ponto percentual, ou seja, 10,4%.' },
   { q: 'Como o split payment afeta o valor líquido que recebo?', a: 'Com o split payment, o banco separa a CBS e o IBS no momento do pagamento: o valor líquido vai para a sua conta e os tributos vão direto para o governo, descontados os créditos que você já tiver. Ele começa no 2º semestre de 2027 de forma opcional, só entre empresas e por Pix, boleto e transferência; ainda não há data para ficar obrigatório. Calcular o preço com os tributos por fora garante que o valor líquido desejado chegue ao seu caixa.' },
   { q: 'MEI paga CBS e IBS por essa conta?', a: 'Não. O MEI continua pagando pelo DAS, com valores fixos. Esta calculadora mostra a conta do regime regular, usado por empresas fora do Simples.' },
   { q: 'Quem está no Simples Nacional usa essa conta?', a: 'Em regra, não. A empresa do Simples paga dentro do DAS. A conta desta página vale para quem apura CBS e IBS pelo regime regular.' },
@@ -42,6 +42,7 @@ export default function Page() {
         <div className="max-w-3xl">
           <RtHero
             crumb="Calculadora"
+            atualizadoEm={CBS_ATUALIZADO_EM}
             titulo="Calculadora da Reforma Tributária: CBS e IBS"
             intro="Informe o valor da venda ou do serviço e veja quanto de CBS e IBS incide em 2026 e em 2027, com a conta escrita passo a passo."
             semCta
@@ -77,16 +78,16 @@ export default function Page() {
 
           <section>
             <h2 className="text-2xl font-bold text-stone-900 mb-3">Exemplo resolvido: serviço de R$ 1.000 em 2027</h2>
-            <p>Usando a referência de 11,3% calculada pelo TCU e uma operação padrão:</p>
+            <p>Usando a referência de 10,5% fixada pelo Senado e uma operação padrão:</p>
             <ul className="mt-3 list-disc pl-5 space-y-1.5">
-              <li>Alíquota da CBS em 2027: 11,3% − 0,1 ponto = <strong>11,2%</strong></li>
-              <li>CBS: R$ 1.000 × 11,2% = <strong>R$ 112,00</strong></li>
+              <li>Alíquota da CBS em 2027: 10,5% − 0,1 ponto = <strong>10,4%</strong></li>
+              <li>CBS: R$ 1.000 × 10,4% = <strong>R$ 104,00</strong></li>
               <li>IBS estadual: R$ 1.000 × 0,05% = <strong>R$ 0,50</strong></li>
               <li>IBS municipal: R$ 1.000 × 0,05% = <strong>R$ 0,50</strong></li>
-              <li>Total de tributos novos: <strong>R$ 113,00</strong>; preço final: <strong>R$ 1.113,00</strong></li>
+              <li>Total de tributos novos: <strong>R$ 105,00</strong>; preço final: <strong>R$ 1.105,00</strong></li>
             </ul>
             <p className="mt-3">
-              Se o Senado fixar outro número, basta trocar o campo 4. A conta é sempre &quot;por fora&quot;: o tributo é somado ao
+              Para simular outra alíquota, basta trocar o campo 4. A conta é sempre &quot;por fora&quot;: o tributo é somado ao
               valor, e não embutido nele.
             </p>
           </section>

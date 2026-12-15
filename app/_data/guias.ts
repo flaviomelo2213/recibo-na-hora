@@ -541,7 +541,7 @@ const guias: Guia[] = [
     relatedLinks: [
       { href: '/guias/como-saber-se-comprovante-pix-e-falso', label: 'Pix falso: como saber se o comprovante é verdadeiro' },
       { href: '/guias/comprovante-pix-falso-e-crime', label: 'Gerar Pix falso é crime: o que diz a lei' },
-      { href: '/ferramentas/recibo-pix', label: 'Gerador de comprovante de pagamento Pix (recibo)' },
+      { href: '/ferramentas/recibo-pix', label: 'Recibo de recebimento via Pix' },
     ],
   },
   {

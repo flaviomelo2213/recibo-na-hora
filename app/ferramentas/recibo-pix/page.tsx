@@ -8,13 +8,10 @@ import EditorialTrustBox from "../../components/EditorialTrustBox";
 import RelatedDocuments from "../../components/RelatedDocuments";
 
 export const metadata: Metadata = {
-  title: { absolute: "Gerador de Comprovante de Pagamento Pix Grátis (Recibo em PDF) | ReciboNaHora" },
+  title: { absolute: "Recibo de Recebimento via Pix Grátis em PDF | ReciboNaHora" },
   description:
-    "Gerador grátis de comprovante de pagamento Pix para quem recebe: crie o recibo em PDF com QR Code, valor por extenso e motivo. Sem cadastro. Vale junto com o comprovante do banco.",
+    "Recibo de recebimento via Pix para quem vai receber: PDF com QR Code para pagar, valor por extenso e motivo. Grátis e sem cadastro. Só vale junto com o comprovante do banco.",
   keywords: [
-    "gerador de comprovante pix grátis",
-    "gerador de comprovante de pagamento pix",
-    "criar comprovante de pagamento pix",
     "recibo pix",
     "recibo de recebimento pix",
     "recibo de pagamento via pix",
@@ -24,9 +21,9 @@ export const metadata: Metadata = {
     canonical: "https://www.recibonahora.com.br/ferramentas/recibo-pix",
   },
   openGraph: {
-    title: "Gerador de Comprovante de Pagamento Pix Grátis | ReciboNaHora",
+    title: "Recibo de Recebimento via Pix Grátis em PDF | ReciboNaHora",
     description:
-      "Crie grátis o comprovante de pagamento (recibo) de um Pix que você vai receber, com QR Code e valor por extenso. Vale junto com o comprovante do banco.",
+      "Recibo de recebimento via Pix com QR Code para pagar, valor por extenso e motivo. Só vale junto com o comprovante do banco.",
     url: "https://www.recibonahora.com.br/ferramentas/recibo-pix",
     images: [{ url: "https://www.recibonahora.com.br/opengraph-image", width: 1200, height: 630, alt: "ReciboNaHora - Gerador gratuito de recibos e documentos" }],
   },
@@ -34,12 +31,12 @@ export const metadata: Metadata = {
 
 const faqItems = [
   {
-    question: "Este gerador de comprovante Pix é grátis?",
-    answer: "Sim. O gerador é grátis, sem cadastro e sem limite. Ele cria o comprovante de pagamento no formato de recibo: um documento emitido por quem recebe o Pix, com os dados das duas partes, o valor por extenso, o motivo e um QR Code para pagar. O PDF é montado no seu próprio aparelho."
+    question: "O recibo de recebimento via Pix é grátis?",
+    answer: "Sim. É grátis, sem cadastro e sem limite. O recibo é um documento emitido por quem vai receber o Pix, com os dados das duas partes, o valor por extenso, o motivo e um QR Code para pagar. O PDF é montado no seu próprio aparelho."
   },
   {
-    question: "Ele gera comprovante de Pix enviado pelo banco?",
-    answer: "Não, e nenhum site pode fazer isso de forma legítima. O comprovante da transferência só é emitido pelo aplicativo do banco de quem pagou. O que este gerador faz é o comprovante de pagamento emitido por quem recebe (o recibo), que explica o pagamento e só vale junto com o comprovante do banco. Cada PDF sai com marca d'água, código e data e hora em que foi gerado."
+    question: "Esta ferramenta cria comprovante de Pix do banco?",
+    answer: "Não, e nenhum site pode fazer isso de forma legítima. O comprovante da transferência só é emitido pelo aplicativo do banco de quem pagou. Esta ferramenta cria o recibo emitido por quem recebe, que explica o pagamento e só vale junto com o comprovante do banco. Cada PDF sai com marca d'água, código e data e hora em que foi gerado."
   },
   {
     question: "Qual é a diferença entre o recibo e o comprovante do Pix?",
@@ -81,7 +78,7 @@ export default function ReciboPixPage() {
         items={[
           { label: "Início", href: "/" },
           { label: "Ferramentas", href: "/ferramentas" },
-          { label: "Gerador de comprovante de pagamento Pix" },
+          { label: "Recibo de recebimento via Pix" },
         ]}
       />
 
@@ -90,11 +87,10 @@ export default function ReciboPixPage() {
           Grátis e sem cadastro
         </span>
         <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">
-          Gerador de Comprovante de Pagamento Pix Grátis
+          Recibo de Recebimento via Pix
         </h1>
         <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-          Crie o recibo de recebimento via Pix: preencha seus dados e a sua chave, envie o PDF a quem vai pagar e
-          receba pelo QR Code.
+          Preencha seus dados e a sua chave Pix, envie o PDF a quem vai pagar e receba pelo QR Code.
           <strong className="block mt-2 text-slate-800">O recibo só tem validade junto com o comprovante da transação emitido pelo banco.</strong>
         </p>
       </div>
@@ -106,9 +102,9 @@ export default function ReciboPixPage() {
 
       <div className="max-w-3xl mx-auto mb-16 space-y-8 text-slate-700">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 mb-3">Como funciona o gerador de comprovante de pagamento Pix</h2>
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">Como funciona o recibo de recebimento via Pix</h2>
           <p className="leading-relaxed">
-            No Brasil, o recibo é o comprovante de pagamento emitido por quem recebe. Este gerador cria esse documento
+            O recibo é o documento emitido por quem recebe um pagamento. Esta ferramenta cria esse recibo
             em PDF, de graça: você informa quem paga, o valor e o motivo, e o recibo já sai com o valor por extenso e um
             QR Code Pix para pagar na sua chave. É o documento que prestadores de serviço, autônomos, locadores e quem
             vende algo usam para registrar por escrito a que se refere cada Pix recebido.
@@ -116,7 +112,7 @@ export default function ReciboPixPage() {
           <p className="leading-relaxed mt-3">
             Para proteger você e quem paga, todo PDF sai com marca d&apos;água &quot;Não é comprovante bancário&quot;,
             um código próprio, a data e a hora em que foi gerado e o aviso para conferir o valor no extrato. Essas
-            informações fazem parte do documento e não podem ser removidas no gerador.
+            informações fazem parte do documento e não podem ser removidas.
           </p>
         </div>
         <div>
