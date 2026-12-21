@@ -51,8 +51,12 @@ export default function Page() {
             <p>
               A lei divide a tarefa em três etapas: a Receita Federal propõe o método de cálculo, o Tribunal de Contas da União
               (TCU) faz a conta e o Senado fixa a alíquota por resolução. Em 28/10/2026 o TCU calculou <strong>11,3%</strong>.
-              Em 09/12/2026 o Senado aprovou <strong>10,5%</strong> como alíquota de referência da CBS para 2027 (Projeto de
-              Resolução nº 76/2026), 0,8 ponto abaixo do cálculo do TCU.
+              Em 09/12/2026 o Senado aprovou <strong>10,5%</strong> como alíquota de referência da CBS para 2027, 0,8 ponto
+              abaixo do cálculo do TCU. O texto virou a{' '}
+              <a href="https://www25.senado.leg.br/web/atividade/materias/-/materia/176876" target="_blank" rel="noopener noreferrer" className="text-amber-700 underline">Resolução do Senado nº 61/2026</a>,
+              publicada no Diário Oficial de 11/12/2026, que diz no art. 1º: &ldquo;A alíquota de referência da Contribuição
+              Social sobre Bens e Serviços (CBS) é de 10,5%&rdquo;. Em palavras simples: é a partir desse número que se calcula a
+              CBS de 2027.
             </p>
             <p className="mt-3">
               A diferença vem de duas escolhas: o Senado usou só o ano de 2024 como base (o TCU usou 2023 e 2024) e uma
@@ -60,7 +64,9 @@ export default function Page() {
               será recalculado para 2028.
             </p>
             <p className="mt-3">
-              Nas compras do governo (União, autarquias e fundações) a CBS tem um redutor de 39,7%. Fonte:{' '}
+              Nas compras do governo (União, autarquias e fundações) a CBS tem um redutor de <strong>39,7%</strong> em 2027 (art.
+              2º da mesma resolução). Ou seja, nessas compras a CBS fica 39,7% menor. Fontes:{' '}
+              <a href="https://www25.senado.leg.br/web/atividade/materias/-/materia/176876" target="_blank" rel="noopener noreferrer" className="text-amber-700 underline">Resolução do Senado nº 61/2026</a> e{' '}
               <a href="https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027" target="_blank" rel="noopener noreferrer" className="text-amber-700 underline">Agência Senado, 09/12/2026</a>.
             </p>
           </section>

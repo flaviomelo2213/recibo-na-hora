@@ -20,7 +20,8 @@ const anos = [
     itens: [
       'CBS de 0,9% e IBS de 0,1% passam a aparecer na nota fiscal.',
       'Os valores são compensados com PIS e Cofins: serve para ajustar os sistemas.',
-      'Em 09/12, o Senado fixou a alíquota de referência da CBS de 2027 em 10,5% (o TCU havia calculado 11,3%).',
+      'Em 09/12, o Senado aprovou a alíquota de referência da CBS de 2027 em 10,5% (o TCU havia calculado 11,3%). Ela virou a Resolução do Senado nº 61/2026, publicada em 11/12.',
+      'Em 14/12, o Ato Conjunto RFB/CGIBS nº 15/2026 definiu os prazos para pagar CBS e IBS de janeiro a outubro de 2027 (veja a tabela abaixo).',
     ],
   },
   {
@@ -30,6 +31,7 @@ const anos = [
       'A CBS passa a ser cobrada e PIS e Cofins são extintos.',
       'A CBS usa a alíquota de referência menos 0,1 ponto percentual (vale também em 2028): 10,5% − 0,1 = 10,4%.',
       'O IBS segue em teste: 0,05% estadual + 0,05% municipal.',
+      'A CBS de janeiro de 2027 vence em 31/03/2027, mas o valor estimado precisa ser pago até 26/02/2027 (Ato Conjunto RFB/CGIBS nº 15/2026).',
       'Imposto Seletivo previsto para começar em 2 de fevereiro, pela MP 1.399/2026, que ainda depende do Congresso.',
     ],
   },
@@ -84,6 +86,52 @@ export default function Page() {
             </li>
           ))}
         </ol>
+
+        <section className="mt-10 space-y-3 text-stone-700 leading-relaxed">
+          <h2 className="text-2xl font-bold text-stone-900">Prazos para pagar CBS e IBS em 2027</h2>
+          <p>
+            O{' '}
+            <a href="https://www.cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf" target="_blank" rel="noopener noreferrer" className="text-amber-700 underline">Ato Conjunto RFB/CGIBS nº 15/2026</a>,
+            de 14/12/2026, da Receita Federal e do Comitê Gestor do IBS, definiu quando pagar os tributos apurados de janeiro a
+            outubro de 2027. O pagamento é feito em duas partes: um valor estimado e, depois, o saldo.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b text-left text-stone-500">
+                  <th className="py-2 pr-3">Meses de 2027</th><th className="py-2 pr-3">Valor estimado</th><th className="py-2">Saldo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b align-top">
+                  <td className="py-2 pr-3 font-semibold text-stone-900">CBS de janeiro a maio; IBS de abril e maio</td>
+                  <td className="py-2 pr-3">Último dia útil do mês seguinte</td>
+                  <td className="py-2">Último dia útil do 2º mês seguinte</td>
+                </tr>
+                <tr className="border-b align-top">
+                  <td className="py-2 pr-3 font-semibold text-stone-900">IBS de janeiro a março</td>
+                  <td className="py-2 pr-3">Último dia útil do mês seguinte</td>
+                  <td className="py-2">Até o último dia útil de abril de 2027</td>
+                </tr>
+                <tr className="align-top">
+                  <td className="py-2 pr-3 font-semibold text-stone-900">CBS e IBS de junho a outubro</td>
+                  <td className="py-2 pr-3">Último dia útil do mês seguinte</td>
+                  <td className="py-2">Dia 15 do 2º mês seguinte</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Exemplo: a CBS de janeiro de 2027 tem o valor estimado pago até 26/02/2027 e o saldo até 31/03/2027. Se o dia
+            cair em fim de semana ou feriado, o pagamento é antecipado para o dia útil anterior (art. 6º do ato).
+          </p>
+          <p className="text-sm text-stone-500">
+            Fontes:{' '}
+            <a href="https://www.cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf" target="_blank" rel="noopener noreferrer" className="text-amber-700 underline">Ato Conjunto RFB/CGIBS nº 15/2026</a>{' '}
+            (Comitê Gestor do IBS) e{' '}
+            <a href="https://www25.senado.leg.br/web/atividade/materias/-/materia/176876" target="_blank" rel="noopener noreferrer" className="text-amber-700 underline">Resolução do Senado nº 61/2026</a>.
+          </p>
+        </section>
 
         <section className="mt-10 space-y-3 text-stone-700 leading-relaxed">
           <h2 className="text-2xl font-bold text-stone-900">Por que a transição é tão longa</h2>
