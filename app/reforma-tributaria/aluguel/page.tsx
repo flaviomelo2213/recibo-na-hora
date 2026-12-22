@@ -16,11 +16,11 @@ export const metadata: Metadata = {
 };
 
 const faq = [
-  { q: 'Quem tem um ou dois imóveis alugados vai pagar IBS e CBS?', a: 'Não. A pessoa física só paga se, no ano anterior, alugou mais de 3 imóveis e recebeu mais de R$ 240 mil com aluguéis. As duas condições precisam acontecer juntas.' },
-  { q: 'Todo dono de imóvel alugado vai precisar de CNPJ em 2027?', a: 'Não. O CNPJ só é obrigatório para a pessoa física que é contribuinte do IBS e da CBS, ou seja, quem alugou mais de 3 imóveis e recebeu mais de R$ 240 mil com aluguéis no ano anterior. Quem não se enquadra continua só com o CPF.' },
+  { q: 'Quem tem um ou dois imóveis alugados vai pagar IBS e CBS?', a: 'Não. A pessoa física só paga se, no ano anterior, alugou mais de 3 imóveis e recebeu mais de R$ 240 mil com aluguéis (valor corrigido pelo IPCA: R$ 260,5 mil para 2027, segundo a Receita). As duas condições precisam acontecer juntas.' },
+  { q: 'Todo dono de imóvel alugado vai precisar de CNPJ em 2027?', a: 'Não. O CNPJ só é obrigatório para a pessoa física que é contribuinte do IBS e da CBS, ou seja, quem alugou mais de 3 imóveis e recebeu mais de R$ 240 mil com aluguéis no ano anterior (corrigidos pelo IPCA: R$ 260,5 mil para 2027). Quem não se enquadra continua só com o CPF.' },
   { q: 'Ter CNPJ transforma o proprietário em empresa?', a: 'Não. Segundo a Receita Federal, a inscrição tem finalidade cadastral e de identificação da atividade, não substitui o CPF e não transforma a pessoa física em pessoa jurídica. O pedido é gratuito.' },
   { q: 'Como pedir o CNPJ de locador pessoa física?', a: 'No Portal de Serviços da Receita Federal, aplicativo "CNPJ Pessoa Física com Atividade Econômica", com conta gov.br prata ou ouro. Escolha a categoria de pessoa física contribuinte de CBS/IBS nas operações com bens imóveis.' },
-  { q: 'E quem aluga pelo Airbnb?', a: 'A locação por temporada, de até 90 dias, é tratada como hospedagem. Mas a pessoa física só paga se também cumprir as duas condições: mais de 3 imóveis e receita acima de R$ 240 mil.' },
+  { q: 'E quem aluga pelo Airbnb?', a: 'A locação por temporada, de até 90 dias, é tratada como hospedagem. Mas a pessoa física só paga se também cumprir as duas condições: mais de 3 imóveis e receita acima de R$ 240 mil, corrigidos pelo IPCA (R$ 260,5 mil para 2027).' },
   { q: 'Empresa que aluga imóvel paga?', a: 'Sim. A pessoa jurídica que aluga imóveis paga IBS e CBS, com redução de 70% na alíquota e, no residencial, o redutor social de R$ 600 por imóvel.' },
   { q: 'O inquilino vai pagar mais?', a: 'Depende do contrato e de quem aluga. Para a maioria dos proprietários pessoa física nada muda, porque eles não se tornam contribuintes. O Imposto de Renda sobre o aluguel continua como hoje.' },
 ];
@@ -33,7 +33,7 @@ export default function Page() {
           crumb="Aluguel"
           titulo="Aluguel na Reforma Tributária: IBS, CBS e CNPJ em 2027"
           intro="A reforma coloca o aluguel de imóveis no IBS e na CBS, e a partir de 2027 o locador que for contribuinte precisa de CNPJ. Mas a maioria dos proprietários pessoa física fica de fora. Veja as regras e faça o teste."
-          atualizadoEm="03/12/2026"
+          atualizadoEm="21/12/2026"
         />
 
         <SouContribuinte />
@@ -47,7 +47,7 @@ export default function Page() {
             </p>
             <ul className="mt-3 list-disc pl-5 space-y-1.5">
               <li>alugou <strong>mais de 3 imóveis</strong> diferentes; e</li>
-              <li>recebeu <strong>mais de R$ 240 mil</strong> com aluguéis no ano (valor corrigido pelo IPCA).</li>
+              <li>recebeu <strong>mais de R$ 240 mil</strong> com aluguéis no ano. Esse valor é corrigido pelo IPCA: para 2027, a Receita usa <strong>R$ 260,5 mil</strong>, olhando os aluguéis recebidos em 2026.</li>
             </ul>
             <p className="mt-3">
               Quem tem 4 imóveis e recebe R$ 120 mil por ano, por exemplo, não é contribuinte. Quem não se enquadra continua
@@ -69,7 +69,7 @@ export default function Page() {
               <Link href="/reforma-tributaria/cnpj-tecnico" className="text-amber-700 underline">CNPJ técnico para autônomos</Link>).
             </p>
             <ul className="mt-3 list-disc pl-5 space-y-1.5">
-              <li><strong>Quem precisa:</strong> só quem cumpre as duas condições acima (mais de 3 imóveis e mais de R$ 240 mil por ano). Quem tem poucos imóveis alugados não precisa.</li>
+              <li><strong>Quem precisa:</strong> só quem cumpre as duas condições acima (4 ou mais imóveis e mais de R$ 260,5 mil em aluguéis em 2026, segundo o guia da Receita). Quem tem poucos imóveis alugados não precisa.</li>
               <li><strong>Não é abrir empresa:</strong> a inscrição é cadastral, não substitui o CPF e não transforma o proprietário em pessoa jurídica.</li>
               <li><strong>É gratuito:</strong> a Receita não cobra taxa pela inscrição.</li>
             </ul>
@@ -115,7 +115,7 @@ export default function Page() {
             <p>
               A locação de até 90 dias, comum em plataformas como o Airbnb, é tratada como hospedagem. Isso só importa para quem
               já é contribuinte: a pessoa física continua precisando cumprir as duas condições (mais de 3 imóveis e mais de
-              R$ 240 mil por ano).
+              R$ 260,5 mil por ano em 2027).
             </p>
           </section>
 
@@ -133,6 +133,7 @@ export default function Page() {
             <ul className="list-disc pl-5 space-y-1.5 text-sm">
               <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" className="text-amber-700 underline" target="_blank" rel="noopener noreferrer">Lei Complementar nº 214/2025, art. 251</a> (Planalto)</li>
               <li><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica" className="text-amber-700 underline" target="_blank" rel="noopener noreferrer">CNPJ da Pessoa Física</a> (Receita Federal: cronograma e guia de perguntas e respostas)</li>
+              <li><a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-da-pessoa-fisica/cnpj_para_pessoas_fisicas_guia_perguntas_respostas_1.2.pdf" className="text-amber-700 underline" target="_blank" rel="noopener noreferrer">Guia de perguntas e respostas do CNPJ da pessoa física, versão 1.2</a> (Receita Federal, dez. 2026: pergunta 21, critério dos imóveis)</li>
             </ul>
           </section>
         </article>

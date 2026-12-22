@@ -1,15 +1,16 @@
 // Reforma Tributária — fonte única de alíquotas e datas da pasta /reforma-tributaria.
 // Regra: nada de número inventado. A alíquota de referência da CBS de 2027 foi
-// fixada pelo Senado em 09/12/2026 (PRS 76/2026): 10,5%. Recalculada todo ano.
+// aprovada pelo Senado em 09/12/2026 e promulgada como Resolução do Senado nº 61/2026
+// (DOU de 11/12/2026): 10,5%. Recalculada todo ano.
 
 export const RT_ATUALIZADO_EM = '21/11/2026';
 export const RT_BASE = 'https://www.recibonahora.com.br/reforma-tributaria';
 
-/** Alíquota de referência da CBS para 2027 fixada pelo Senado em 09/12/2026 (PRS 76/2026). O TCU havia calculado 11,3%. */
+/** Alíquota de referência da CBS para 2027: Resolução do Senado nº 61/2026, art. 1º (DOU de 11/12/2026). O TCU havia calculado 11,3%. */
 export const CBS_REFERENCIA_PADRAO = 10.5;
 
 /** Data em que a alíquota de referência da CBS de 2027 foi atualizada nas páginas. */
-export const CBS_ATUALIZADO_EM = '14/12/2026';
+export const CBS_ATUALIZADO_EM = '21/12/2026';
 
 /** LC 214/2025: em 2027 e 2028 a CBS é a referência menos 0,1 ponto percentual. */
 export const CBS_REDUCAO_2027 = 0.1;
@@ -106,6 +107,8 @@ export const FONTES_OFICIAIS = [
   { nome: 'Lei Complementar nº 214/2025 (Planalto)', url: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm' },
   { nome: 'Medida Provisória nº 1.399/2026 (Senado)', url: 'https://legis.senado.leg.br/norma/44331919' },
   { nome: 'Receita Federal: código aberto da calculadora oficial (GitHub)', url: 'https://github.com/ReceitaFederal/calculadora-rtc-regime-regular' },
+  { nome: 'Resolução do Senado Federal nº 61/2026: alíquota de referência da CBS de 2027 (Senado)', url: 'https://www25.senado.leg.br/web/atividade/materias/-/materia/176876' },
+  { nome: 'Ato Conjunto RFB/CGIBS nº 15/2026: prazos para pagar CBS e IBS em 2027 (Comitê Gestor do IBS)', url: 'https://www.cgibs.gov.br/upload/arquivos/202612/16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf' },
   { nome: 'Agência Senado: Senado fixa em 10,5% a alíquota de referência da CBS para 2027 (09/12/2026)', url: 'https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027' },
   { nome: 'TCU: Painel da Reforma Tributária (cronograma)', url: 'https://sites.tcu.gov.br/recursos/reforma-tributaria/Painel%20da%20Reforma%20Tribut%C3%A1ria_Cronograma_v5.pdf' },
 ];

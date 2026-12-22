@@ -5,8 +5,12 @@ import { lerNumeroBR } from '@/_config/reformaTributaria';
 
 const num = lerNumeroBR;
 
-/** LC 214/2025, art. 251: pessoa física é contribuinte se, no ano anterior, alugou mais de 3 imóveis E recebeu mais de R$ 240 mil. */
-const LIMITE_RECEITA = 240000;
+/**
+ * LC 214/2025, art. 251: pessoa física é contribuinte se, no ano anterior, alugou mais de 3 imóveis E recebeu mais de R$ 240 mil.
+ * Os R$ 240 mil são corrigidos pelo IPCA. Para 2027 (receita de 2026), a Receita usa R$ 260,5 mil
+ * (Guia de perguntas e respostas do CNPJ da pessoa física, v1.2, pergunta 21).
+ */
+const LIMITE_RECEITA = 260500;
 const LIMITE_IMOVEIS = 3;
 
 export default function SouContribuinte() {
@@ -39,7 +43,7 @@ export default function SouContribuinte() {
         <p className="font-bold text-stone-900">{contribuinte ? 'Sim, pelos números informados.' : 'Não, pelos números informados.'}</p>
         <ul className="mt-2 text-sm text-stone-700 space-y-1">
           <li>{passaImoveis ? '✔' : '✘'} Mais de 3 imóveis alugados ({qtd})</li>
-          <li>{passaReceita ? '✔' : '✘'} Receita acima de R$ 240 mil</li>
+          <li>{passaReceita ? '✔' : '✘'} Receita acima de R$ 260,5 mil</li>
         </ul>
         <p className="mt-2 text-xs text-stone-500">
           {contribuinte
@@ -48,7 +52,7 @@ export default function SouContribuinte() {
         </p>
       </div>
       <p className="mt-3 text-xs text-stone-500">
-        O valor de R$ 240 mil é corrigido pelo IPCA. Há regras especiais para receitas muito altas no próprio ano e para venda de imóveis, que esta verificação não cobre.
+        A lei fala em R$ 240 mil, corrigidos pelo IPCA. Para 2027, a Receita usa R$ 260,5 mil, com base nos aluguéis recebidos em 2026. Há regras especiais para receitas muito altas no próprio ano e para venda de imóveis, que esta verificação não cobre.
       </p>
     </div>
   );
