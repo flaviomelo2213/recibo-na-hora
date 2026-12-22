@@ -265,16 +265,16 @@ export default function FerramentaReciboPix() {
         <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
           <p className="font-semibold">
             <i className="fa-solid fa-shield-halved mr-2" aria-hidden="true"></i>
-            Cobrança não é comprovante de pagamento
+            A cobrança não prova o pagamento
           </p>
           <p className="mt-1">
-            O documento é um pedido de pagamento. O pagamento só se confirma pelo comprovante da transação emitido pelo
+            O documento é um pedido de pagamento. O pagamento só se confirma no aplicativo do
             banco e pelo valor no extrato de quem recebe. Usá-lo para enganar alguém é proibido pelos{' '}
             <a href="/termos-uso" className="underline font-medium">Termos de Uso</a> e pode configurar estelionato (art. 171 do Código Penal).
           </p>
           <p className="mt-2">
             <a href="/guias/como-saber-se-comprovante-pix-e-falso" className="font-semibold underline">
-              Recebeu um comprovante e ficou em dúvida? Veja como saber se um comprovante Pix é falso →
+              Recebeu um Pix e ficou em dúvida? Veja como conferir se ele caiu de verdade →
             </a>
           </p>
           <p className="mt-1">

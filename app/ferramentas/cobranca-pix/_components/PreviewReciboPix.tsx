@@ -78,7 +78,7 @@ const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?:
         <div className="min-w-0 flex-1">
           <h2 className="text-2xl font-bold text-slate-900">Cobrança via Pix</h2>
           <p className="mt-1 text-sm text-slate-700 break-words">
-            Pedido de pagamento. Pague pelo QR Code ou Pix Copia e Cola e guarde o comprovante do seu banco.
+            Pedido de pagamento. Pague pelo QR Code ou Pix Copia e Cola e guarde a confirmação do seu banco.
           </p>
         </div>
         <span className="order-first self-end shrink-0 whitespace-nowrap font-mono text-lg text-slate-700 font-bold sm:order-last sm:self-start">Nº {data.id || '0001'}</span>
@@ -86,9 +86,9 @@ const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?:
 
       {/* Aviso em destaque: faz parte do documento e sai sempre no PDF */}
       <div className="mt-4 rounded-md border-2 border-amber-500 bg-amber-50 p-3 text-sm text-amber-900">
-        <p className="font-bold uppercase tracking-wide">Isto é uma cobrança, não um comprovante</p>
+        <p className="font-bold uppercase tracking-wide">Isto é uma cobrança: não prova pagamento</p>
         <p className="mt-1 break-words">
-          Este documento pede um pagamento. Ele não prova que o pagamento foi feito: só o comprovante emitido pelo
+          Este documento pede um pagamento. Ele não prova que o pagamento foi feito: só a confirmação do
           banco e o valor no extrato de quem cobra confirmam o Pix.
         </p>
       </div>
@@ -128,7 +128,7 @@ const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?:
             Referente a: <strong className="font-bold">{data.referente || '[DESCRIÇÃO DA COBRANÇA]'}</strong>.
           </p>
           <p className="mt-2 text-sm text-slate-700 leading-relaxed break-words">
-            Depois de pagar, guarde o comprovante do seu banco. Se precisar de quitação por escrito, peça a quem cobrou
+            Depois de pagar, guarde a confirmação do seu banco. Se precisar de quitação por escrito, peça a quem cobrou
             um recibo de pagamento.
           </p>
         </div>
@@ -176,8 +176,8 @@ const PreviewReciboPix = ({ data, protecao }: { data: DadosReciboPix; protecao?:
           Pix agendado ainda não é pagamento: ele pode ser cancelado antes da data.
         </p>
         <p>
-          Cobrança emitida por {recebedor} via recibonahora.com.br. Não é comprovante bancário: o pagamento só se
-          confirma pelo comprovante da transação emitido pelo banco.
+          Cobrança emitida por {recebedor} via recibonahora.com.br. Não prova pagamento: o Pix só se confirma no
+          extrato de quem recebe.
         </p>
         {protecao?.codigo && (
           <p className="font-mono text-slate-500">

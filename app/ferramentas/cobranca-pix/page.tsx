@@ -49,16 +49,12 @@ const faqItems = [
     answer: "Sim. É um QR Code Pix estático, no padrão do Banco Central, com a sua chave e o valor. Antes de confirmar, o aplicativo do banco de quem paga mostra o nome de quem vai receber e o valor: por isso use sempre uma chave Pix sua, no mesmo nome informado na cobrança."
   },
   {
-    question: "A cobrança serve como comprovante de pagamento?",
-    answer: "Não. Ela é um pedido de pagamento. Só o comprovante emitido pelo banco e o valor no extrato de quem cobra confirmam que o Pix foi feito. Por isso todo PDF sai com a marca d'água \"Não é comprovante bancário\", um código próprio e a data e a hora em que foi gerado."
+    question: "A cobrança prova que o pagamento foi feito?",
+    answer: "Não. Ela é um pedido de pagamento. Só a confirmação no aplicativo do banco e o valor no extrato de quem cobra mostram que o Pix foi feito. Por isso todo PDF sai com a marca d'água \"Não é comprovante bancário\", um código próprio e a data e a hora em que foi gerado."
   },
   {
     question: "Quero deixar um QR Code fixo no balcão da minha loja. Uso esta ferramenta?",
     answer: "Para o caixa da loja, use o QR Code Pix para Balcão: ele gera uma placa para imprimir com o nome da empresa, a chave Pix e o QR Code, sem valor fixo, para o cliente digitar o valor da compra."
-  },
-  {
-    question: "Usar comprovante de Pix falso é crime?",
-    answer: "Sim. Usar um documento para convencer alguém de que um pagamento aconteceu sem que ele tenha acontecido pode configurar estelionato (art. 171 do Código Penal), além de falsidade documental. Esta ferramenta só cria cobranças: ela não gera comprovante de pagamento."
   },
   {
     question: "Os dados que eu preencho ficam guardados no site?",
@@ -94,7 +90,7 @@ export default function CobrancaPixPage() {
         <p className="text-lg text-slate-600 max-w-3xl mx-auto">
           Gere seu QR Code Pix em segundos, com valor e descrição do que está sendo cobrado. Baixe em PDF ou envie
           pelo WhatsApp com o Pix Copia e Cola.
-          <strong className="block mt-2 text-slate-800">Cobrança não é comprovante: o pagamento só se confirma no extrato do banco.</strong>
+          <strong className="block mt-2 text-slate-800">A cobrança não prova o pagamento: o Pix só se confirma no extrato do banco.</strong>
         </p>
         <p className="mt-3 text-sm text-slate-600">
           Tem loja ou atende no balcão?{' '}
@@ -131,9 +127,9 @@ export default function CobrancaPixPage() {
           </ul>
         </div>
         <div className="rounded-xl border border-slate-300 bg-white p-5">
-          <h2 className="text-2xl font-bold text-slate-900 mb-3">Cobrança não é comprovante bancário</h2>
+          <h2 className="text-2xl font-bold text-slate-900 mb-3">A cobrança não prova o pagamento</h2>
           <p className="leading-relaxed">
-            Somente o aplicativo ou o internet banking da instituição emite o comprovante oficial de um Pix. A
+            Somente o aplicativo ou o internet banking do banco confirma oficialmente um Pix. A
             cobrança é preenchida por quem vai receber e não confirma que o dinheiro entrou na conta. Para ter
             certeza de que um Pix caiu, confira o extrato no aplicativo do seu banco, e não uma imagem enviada por
             mensagem.
@@ -143,15 +139,14 @@ export default function CobrancaPixPage() {
           <h2 className="text-2xl font-bold text-slate-900 mb-3">Como se proteger de golpes com Pix</h2>
           <ul className="list-disc pl-6 space-y-1.5">
             <li><strong>Confira sempre no extrato.</strong> Só entregue o produto ou serviço quando o valor aparecer na sua conta. Print e PDF não provam pagamento.</li>
-            <li><strong>Cuidado com Pix agendado.</strong> O comprovante de agendamento não é pagamento: o golpista pode cancelar antes da data.</li>
-            <li><strong>Desconfie de pressa.</strong> Pedido para &quot;liberar logo&quot; com base em um comprovante é o sinal mais comum de golpe.</li>
+            <li><strong>Cuidado com Pix agendado.</strong> Um Pix agendado ainda não é pagamento: quem agendou pode cancelar antes da data.</li>
+            <li><strong>Desconfie de pressa.</strong> Pedido para &quot;liberar logo&quot; com base num print é o sinal mais comum de golpe.</li>
             <li><strong>Quem paga confere o nome no banco.</strong> Antes de confirmar, o aplicativo mostra quem vai receber.</li>
           </ul>
           <ul className="mt-4 space-y-1.5 text-sm">
-            <li><a href="/guias/como-saber-se-comprovante-pix-e-falso" className="font-semibold underline">Pix falso: como saber se o comprovante é verdadeiro →</a></li>
-            <li><a href="/guias/golpe-do-pix-agendado" className="font-semibold underline">Golpe do Pix agendado: o comprovante que é cancelado depois →</a></li>
-            <li><a href="/guias/comprovante-pix-falso-e-crime" className="font-semibold underline">Gerar ou usar Pix falso é crime: o que diz a lei →</a></li>
-            <li><a href="/guias/comprovante-pix-sem-propaganda-2027" className="font-semibold underline">Comprovante do Pix sem propaganda a partir de março de 2027 →</a></li>
+            <li><a href="/guias/como-saber-se-comprovante-pix-e-falso" className="font-semibold underline">Como conferir se um Pix recebido caiu de verdade →</a></li>
+            <li><a href="/guias/golpe-do-pix-agendado" className="font-semibold underline">Golpe do Pix agendado: o pagamento cancelado depois →</a></li>
+            <li><a href="/guias/comprovante-pix-falso-e-crime" className="font-semibold underline">O que diz a lei sobre fraude no Pix →</a></li>
           </ul>
         </div>
         <div>
@@ -189,7 +184,7 @@ export default function CobrancaPixPage() {
             <li>Dar o pagamento por feito sem conferir no extrato que o Pix caiu;</li>
             <li>Descrever o motivo de forma vaga demais (ex.: &quot;serviço&quot;), o que dificulta comprovar depois;</li>
             <li>Pagar pelo QR Code sem conferir no aplicativo do banco o nome de quem recebe e o valor;</li>
-            <li>Tratar a cobrança como substituto do comprovante do banco ou da Nota Fiscal.</li>
+            <li>Tratar a cobrança como prova de pagamento ou como substituta da Nota Fiscal.</li>
           </ul>
         </div>
       </div>
