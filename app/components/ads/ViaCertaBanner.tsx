@@ -54,3 +54,40 @@ export default function ViaCertaBanner({ tema = 'geral', local }: { tema?: keyof
     </aside>
   );
 }
+
+/** Versão comprida e baixa, para a página inicial, abaixo dos destaques. */
+export function ViaCertaFaixa({ local }: { local: string }) {
+  const href = `${SITE}/?utm_source=recibonahora&utm_medium=banner&utm_campaign=sites-proprios&utm_content=${local}`;
+  return (
+    <aside aria-label="Publicidade: Via Certa Viagens" className="no-print print:hidden">
+      <p className="mb-1 text-[11px] uppercase tracking-wider text-slate-500">Publicidade</p>
+      <div className="flex items-stretch overflow-hidden rounded-2xl bg-[#0b2240] text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/anuncios/via-certa-rio.webp"
+          alt=""
+          width={720}
+          height={396}
+          loading="lazy"
+          className="hidden w-48 flex-none object-cover sm:block sm:h-[96px]"
+        />
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6">
+          <p className="min-w-0 leading-snug">
+            <span className="block text-sm font-bold sm:text-lg">Vai viajar? Compare os voos antes de comprar</span>
+            <span className="block text-xs text-slate-200 sm:text-sm">
+              Via Certa Viagens<span className="hidden lg:inline">: passagens pelo Brasil e entre Brasil e Estados Unidos</span>
+            </span>
+          </p>
+          <a
+            href={href}
+            target="_blank"
+            rel="sponsored noopener"
+            className="inline-flex min-h-[44px] flex-none items-center rounded-lg bg-[#ff5722] px-4 text-sm font-bold text-[#0b1b33] hover:bg-[#ff7a4f] sm:px-5 sm:text-base"
+          >
+            Buscar<span className="hidden sm:inline">&nbsp;passagens</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+  );
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViaCertaFaixa } from '@/components/ads/ViaCertaBanner';
 import Link from "next/link";
 import { CATEGORIES, TOOLS } from "@/_data/catalog";
 import {
@@ -245,6 +246,9 @@ export default function HomePage() {
             <ArrowRight className="w-5 h-5" />
           </span>
         </Link>
+        <div className="mt-8">
+          <ViaCertaFaixa local="inicio" />
+        </div>
       </div>
 
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
