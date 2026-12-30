@@ -1,3 +1,4 @@
+import ViaCertaBanner from '@/components/ads/ViaCertaBanner';
 import type { Metadata } from "next";
 import React from 'react';
 import FerramentaReciboPix from "./_components/FerramentaReciboPix";
@@ -126,6 +127,7 @@ export default function CobrancaPixPage() {
             <li><strong>Código:</strong> copie o Pix Copia e Cola e cole onde quiser, como no chat de uma loja virtual.</li>
           </ul>
         </div>
+        <ViaCertaBanner local="cobranca-pix" />
         <div className="rounded-xl border border-slate-300 bg-white p-5">
           <h2 className="text-2xl font-bold text-slate-900 mb-3">A cobrança não prova o pagamento</h2>
           <p className="leading-relaxed">

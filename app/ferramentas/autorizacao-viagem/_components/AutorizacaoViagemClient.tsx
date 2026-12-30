@@ -1,4 +1,5 @@
 'use client';
+import ViaCertaBanner from '@/components/ads/ViaCertaBanner';
 import React, { useState } from 'react';
 import { yieldToMain } from '../../../lib/yield-to-main';
 import { ApoioPosDownload } from '@/components/apoio/ApoioPix';
@@ -125,6 +126,7 @@ export default function AutorizacaoViagemClient() {
       </div>
 
       {/* --- TEXTO SEO + AVISO LEGAL --- */}
+      <div className="max-w-3xl mx-auto"><ViaCertaBanner tema="menor" local="autorizacao-viagem" /></div>
       <section className="max-w-3xl mx-auto prose prose-slate">
         <h2 className="text-2xl font-bold text-slate-900">Quando a autorização de viagem nacional é exigida</h2>
         <p className="text-slate-600">
