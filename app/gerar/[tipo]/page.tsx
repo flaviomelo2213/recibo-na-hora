@@ -36,7 +36,8 @@ export const metadata: Metadata = {
   openGraph: buildOpenGraph({ title, description, path: '/gerar/recibo' }),
 };
 
-export default function GeradorReciboProPage({ params }: { params: { tipo: string } }) {
+export default async function GeradorReciboProPage(props: { params: Promise<{ tipo: string }> }) {
+  const params = await props.params
   if (!SLUGS_SUPORTADOS.includes(params.tipo as (typeof SLUGS_SUPORTADOS)[number])) {
     notFound();
   }

@@ -7,14 +7,15 @@ import { buildHowTo, buildFAQPage, buildBreadcrumb } from '@/lib/schema'
 const BASE = 'https://www.recibonahora.com.br'
 
 interface Props {
-  params: { profissao: string }
+  params: Promise<{ profissao: string }>
 }
 
 export async function generateStaticParams() {
   return ALL_PROFISSAO_SLUGS.map((profissao) => ({ profissao }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params
   const p = PROFISSOES[params.profissao]
   if (!p) return {}
   const url = `${BASE}/profissoes/${p.slug}`
@@ -41,7 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function ProfissaoPage({ params }: Props) {
+export default async function ProfissaoPage(props: Props) {
+  const params = await props.params
   const p = PROFISSOES[params.profissao]
   if (!p) notFound()
 

@@ -9,7 +9,7 @@ import { buildBreadcrumb } from '@/lib/schema';
 const BASE = 'https://www.recibonahora.com.br';
 
 interface Props {
-  params: { tipo: string };
+  params: Promise<{ tipo: string }>;
 }
 
 // Slugs estáticos: páginas-base + variantes de formato.
@@ -27,7 +27,8 @@ export async function generateStaticParams() {
   return [...base, ...withFormat];
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params
   // Um slug completo em MODELOS é sempre a página-base, mesmo que "pareça"
   // terminar em sufixo de formato (ex: contrato-simples vs. formato "simples").
   const modelo = MODELOS[params.tipo];
@@ -339,7 +340,8 @@ function FormatoPage({ tipo }: { tipo: string }) {
 
 // ─── Página-base ──────────────────────────────────────────────────────────────
 
-export default function ModeloPage({ params }: Props) {
+export default async function ModeloPage(props: Props) {
+  const params = await props.params
   // Slug completo em MODELOS sempre vence (mesmo racional de generateMetadata).
   const modelo = MODELOS[params.tipo];
 

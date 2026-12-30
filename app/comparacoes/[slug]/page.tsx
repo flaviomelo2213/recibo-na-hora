@@ -7,14 +7,15 @@ import { buildFAQPage, buildArticle, buildBreadcrumb, buildSpeakablePage } from 
 const BASE = 'https://www.recibonahora.com.br'
 
 interface Props {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams() {
   return ALL_COMPARACAO_SLUGS.map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params
   const c = COMPARACOES[params.slug]
   if (!c) return {}
   const url = `${BASE}/comparacoes/${c.slug}`
@@ -28,7 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function ComparacaoSlugPage({ params }: Props) {
+export default async function ComparacaoSlugPage(props: Props) {
+  const params = await props.params
   const c = COMPARACOES[params.slug]
   if (!c) notFound()
 

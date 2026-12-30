@@ -7,14 +7,15 @@ import { buildFAQPage, buildArticle, buildBreadcrumb, buildSpeakablePage } from 
 const BASE = 'https://www.recibonahora.com.br'
 
 interface Props {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams() {
   return ALL_PERGUNTA_SLUGS.map((slug) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params
   const p = PERGUNTAS[params.slug]
   if (!p) return {}
   const url = `${BASE}/perguntas/${p.slug}`
@@ -40,7 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function PerguntaSlugPage({ params }: Props) {
+export default async function PerguntaSlugPage(props: Props) {
+  const params = await props.params
   const p = PERGUNTAS[params.slug]
   if (!p) notFound()
 

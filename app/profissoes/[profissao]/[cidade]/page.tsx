@@ -8,7 +8,7 @@ import { buildHowTo, buildFAQPage, buildBreadcrumb } from '@/lib/schema'
 const BASE = 'https://www.recibonahora.com.br'
 
 interface Props {
-  params: { profissao: string; cidade: string }
+  params: Promise<{ profissao: string; cidade: string }>
 }
 
 export async function generateStaticParams() {
@@ -23,7 +23,8 @@ export async function generateStaticParams() {
   return params
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params
   const p = PROFISSOES[params.profissao]
   const city = getCityBySlug(params.cidade)
   if (!p || !city) return {}
@@ -63,7 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function ProfissaoCidadePage({ params }: Props) {
+export default async function ProfissaoCidadePage(props: Props) {
+  const params = await props.params
   const p = PROFISSOES[params.profissao]
   const city = getCityBySlug(params.cidade)
   if (!p || !city) notFound()
