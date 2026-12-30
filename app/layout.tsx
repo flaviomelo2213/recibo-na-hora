@@ -1,3 +1,4 @@
+import ViaCertaFaixa from "./components/ads/ViaCertaFaixa";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter, DM_Sans } from "next/font/google";
@@ -179,6 +180,7 @@ export default function RootLayout({
 
           <div {...({ "google-side-rail-overlap": "false" } as Record<string, string>)}>
             {children}
+            <ViaCertaFaixa />
           </div>
 
           {/* --- RODAPÉ (layout inspirado no Mainline: destaques no topo, colunas, barra inferior) --- */}
